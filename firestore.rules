@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.uid in ['VwcjxWZoUIdohiW2LX9HLlFQZ9n2'];
+    }
+    match /questions/{questionId} {
+      allow read: if (resource.data.active == true) || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    match /results/{resultId} {
+      // Students authenticate anonymously before submitting. Only minimal
+      // public leaderboard fields are accepted; never store phone/email here.
+      allow create: if request.auth != null &&
+        request.resource.data.keys().hasOnly([
+          'studentName','class','subject','score','total','percent','createdAt'
+        ]) &&
+        request.resource.data.studentName is string &&
+        request.resource.data.studentName.size() > 0 &&
+        request.resource.data.studentName.size() <= 24 &&
+        request.resource.data.class in ['6','7','8','9','10'] &&
+        request.resource.data.subject in ['गणित','विज्ञान','जीवविज्ञान','हिंदी','मैथिली','सामाजिक विज्ञान'] &&
+        request.resource.data.score is int &&
+        request.resource.data.total is int &&
+        request.resource.data.total > 0 &&
+        request.resource.data.score >= 0 &&
+        request.resource.data.score <= request.resource.data.total &&
+        request.resource.data.percent is int &&
+        request.resource.data.percent >= 0 &&
+        request.resource.data.percent <= 100;
+      allow read: if true;
+      allow update, delete: if isAdmin();
+    }
+  }
+}
