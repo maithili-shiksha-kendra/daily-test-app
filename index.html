@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17365d"><title>मैथिली शिक्षा केंद्र | Daily Test</title>
+<style>
+:root{--navy:#17365d;--gold:#e5b94f;--ink:#172235;--muted:#667085;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#102b4c,#245487);color:#fff;padding:20px 15px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:900px;margin:auto;padding:0 14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:23px}
+h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#e5edf8;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.tab{background:#fff;color:var(--navy);border:1px solid var(--line)}.tab.active,button.primary{background:var(--navy);color:#fff}
+button.light{background:#eef2f7;color:var(--navy)}button.gold{background:var(--gold);color:#30230a}button:disabled{opacity:.5;cursor:not-allowed}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #18324d0a}
+h2{font-size:19px;color:var(--navy);margin:0 0 12px}h3{font-size:16px;line-height:1.65}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-weight:650;font-size:14px;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}textarea{min-height:75px}
+.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#fff4d6;color:#6d4b00;padding:5px 9px;border-radius:30px;font-size:12px;font-weight:700}
+.option{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}.option input{width:auto;margin-top:4px}.option:has(input:checked){border-color:var(--navy);background:#f0f5fb}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}
+.stat{background:#f7f9fc;padding:14px;border-radius:12px}.stat b{display:block;font-size:23px;color:var(--navy)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--navy)}
+.notice{background:#fff8e6;border:1px solid #f2d78d;border-radius:10px;padding:12px;font-size:13px;margin:10px 0}
+.status{font-size:13px;margin-top:10px;color:#475467;overflow-wrap:anywhere}.success{color:#087443}.error{color:#b42318}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="logo">📚</div><div><h1>मैथिली शिक्षा केंद्र</h1><b style="letter-spacing:1px;color:#f5cf70">DAILY TEST</b><p>सीखते रहें | बढ़ते रहें | सफल बनें</p></div></div></div></header>
+<div class="wrap">
+<nav><button class="tab active" data-tab="student">विद्यार्थी टेस्ट</button><button class="tab" data-tab="leaderboard">सार्वजनिक रैंकिंग</button><button class="tab" data-tab="admin">Admin Login</button></nav>
+<main>
+<section id="student">
+<div class="card"><h2>आज का टेस्ट</h2><div class="grid">
+<div><label>विद्यार्थी का नाम / उपनाम</label><input id="sName" maxlength="24" placeholder="पूरा नाम न लिखें; उपनाम बेहतर है"></div>
+<div><label>कक्षा</label><select id="sClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div><label>विषय</label><select id="sSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div>
+</div><div class="notice">रिजल्ट सार्वजनिक रैंकिंग में नाम/उपनाम, कक्षा, विषय और अंक के साथ दिखेगा। फोन नंबर, ईमेल या पता न लिखें।</div><button class="primary" id="start">टेस्ट शुरू करें</button><div id="studentStatus" class="status"></div></div>
+<div id="quiz" class="card hidden"></div><div id="score" class="card hidden"></div>
+</section>
+<section id="leaderboard" class="hidden"><div class="card"><h2>सार्वजनिक रैंकिंग</h2><p class="muted">सभी प्रकाशित टेस्ट परिणाम।</p><button class="light" id="refreshRanks">रैंकिंग रीफ्रेश करें</button><div id="ranks" class="status">लोड करने के लिए बटन दबाएँ।</div></div></section>
+<section id="admin" class="hidden">
+<div class="card"><h2>Admin Login</h2><p class="muted">ईमेल/पासवर्ड या मोबाइल OTP में से किसी एक तरीके से लॉगिन करें। पहले Firebase Authentication में दोनों विधियाँ चालू करनी होंगी।</p>
+<div class="row"><button class="tab active" id="emailMode">ईमेल लॉगिन</button><button class="tab" id="phoneMode">मोबाइल OTP</button></div>
+<div id="emailBox"><label>Admin ईमेल</label><input id="email" type="email" autocomplete="username" placeholder="Admin ईमेल"><label>पासवर्ड</label><input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड"><button class="primary" id="emailLogin">ईमेल से लॉगिन</button></div>
+<div id="phoneBox" class="hidden"><label>Admin मोबाइल नंबर (देश कोड सहित)</label><input id="phone" placeholder="+91XXXXXXXXXX"><div id="recaptcha-container"></div><button class="primary" id="sendOtp">OTP भेजें</button><label>OTP</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="SMS में आया OTP"><button class="primary" id="verifyOtp">OTP सत्यापित करें</button></div>
+<div id="authStatus" class="status">Firebase से कनेक्शन जाँचा जा रहा है…</div>
+</div>
+<div id="adminPanel" class="card hidden"><h2>प्रश्न प्रबंधन</h2><div class="grid"><div><label>कक्षा</label><select id="qClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>विषय</label><select id="qSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div>
+<label>प्रश्न</label><textarea id="question" maxlength="1200"></textarea><div class="grid"><div><label>विकल्प A</label><input id="a" maxlength="300"></div><div><label>विकल्प B</label><input id="b" maxlength="300"></div><div><label>विकल्प C</label><input id="c" maxlength="300"></div><div><label>विकल्प D</label><input id="d" maxlength="300"></div></div><label>सही विकल्प</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><label>व्याख्या</label><textarea id="explain" maxlength="1200"></textarea><label><input id="active" type="checkbox" checked style="width:auto"> प्रश्न विद्यार्थियों को दिखाएँ</label><button class="primary" id="saveQuestion">प्रश्न ऑनलाइन सेव करें</button><button class="light" id="logout">लॉगआउट</button></div>
+</section>
+</main><footer>मैथिली शिक्षा केंद्र • Daily Test</footer></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signInWithPhoneNumber, RecaptchaVerifier, onAuthStateChanged, signOut, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBmw77mSP3hl23U97_VfSp4GE8hRLKU9TA",
+  authDomain: "daily-test-app-9607f.firebaseapp.com",
+  projectId: "daily-test-app-9607f",
+  storageBucket: "daily-test-app-9607f.firebasestorage.app",
+  messagingSenderId: "978710065860",
+  appId: "1:978710065860:web:e9e65da06ed3cdc56b4f91",
+  measurementId: "G-L3EC2W1Y60"
+};
+
+// Firebase Console में बनाए गए Admin accounts के UID यहाँ जोड़ें।
+const ADMIN_UIDS = ["VwcjxWZoUIdohiW2LX9HLlFQZ9n2"];
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $=id=>document.getElementById(id);
+let confirmation=null, recaptcha=null, isAdmin=false;
+const setStatus=(id,msg,kind="")=>{$(id).textContent=msg;$(id).className="status "+kind;};
+
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+ ['student','leaderboard','admin'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
+ if(b.dataset.tab==='leaderboard')loadRanks();
+});
+$('emailMode').onclick=()=>{$('emailBox').classList.remove('hidden');$('phoneBox').classList.add('hidden');$('emailMode').classList.add('active');$('phoneMode').classList.remove('active');};
+$('phoneMode').onclick=()=>{$('phoneBox').classList.remove('hidden');$('emailBox').classList.add('hidden');$('phoneMode').classList.add('active');$('emailMode').classList.remove('active');};
+
+onAuthStateChanged(auth,user=>{
+ isAdmin=!!user && !user.isAnonymous && ADMIN_UIDS.includes(user.uid);
+ $('adminPanel').classList.toggle('hidden',!isAdmin);
+ if(user && !user.isAnonymous && !isAdmin)setStatus('authStatus','यह अकाउंट Admin UID सूची में अधिकृत नहीं है।','error');
+ else setStatus('authStatus',isAdmin?'Admin लॉगिन सफल। प्रश्न जोड़ सकते हैं।':'Admin लॉगिन नहीं है।','');
+});
+$('emailLogin').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value); }catch(e){setStatus('authStatus','लॉगिन विफल: '+e.message,'error');}};
+$('sendOtp').onclick=async()=>{
+ try{
+  if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
+  confirmation=await signInWithPhoneNumber(auth,$('phone').value.trim(),recaptcha);
+  setStatus('authStatus','OTP भेज दिया गया है। SMS में आया OTP दर्ज करें।','success');
+ }catch(e){setStatus('authStatus','OTP नहीं भेजा जा सका: '+e.message,'error');if(recaptcha){try{recaptcha.clear();}catch(_){}recaptcha=null;}}
+};
+$('verifyOtp').onclick=async()=>{try{if(!confirmation)throw new Error('पहले OTP भेजें।');await confirmation.confirm($('otp').value.trim());}catch(e){setStatus('authStatus','OTP सत्यापन विफल: '+e.message,'error');}};
+$('logout').onclick=()=>signOut(auth);
+
+$('saveQuestion').onclick=async()=>{
+ if(!isAdmin)return alert('केवल अधिकृत Admin प्रश्न जोड़ सकता है।');
+ const text=$('question').value.trim(), options=[$('a').value.trim(),$('b').value.trim(),$('c').value.trim(),$('d').value.trim()];
+ if(!text||options.some(x=>!x))return alert('प्रश्न और चारों विकल्प भरें।');
+ try{
+  await addDoc(collection(db,'questions'),{class:$('qClass').value,subject:$('qSubject').value,text,options,correct:Number($('correct').value),explanation:$('explain').value.trim(),active:$('active').checked,createdAt:serverTimestamp()});
+  alert('प्रश्न ऑनलाइन सेव हो गया।');$('question').value='';['a','b','c','d','explain'].forEach(id=>$(id).value='');
+ }catch(e){alert('प्रश्न सेव नहीं हुआ: '+e.message);}
+};
+
+$('start').onclick=async()=>{
+ const name=$('sName').value.trim(),cls=$('sClass').value,subject=$('sSubject').value;
+ if(!name)return alert('नाम या उपनाम लिखें।');
+ try{
+  setStatus('studentStatus','प्रश्न लोड हो रहे हैं…');
+  if(!auth.currentUser || !auth.currentUser.isAnonymous)await signInAnonymously(auth);
+  const snap=await getDocs(query(collection(db,'questions'),where('class','==',cls),where('subject','==',subject),where('active','==',true),limit(50)));
+  const qs=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(!qs.length){setStatus('studentStatus','इस कक्षा और विषय के लिए अभी प्रश्न उपलब्ध नहीं हैं।');return;}
+  setStatus('studentStatus','टेस्ट शुरू हो गया। शुभकामनाएँ!','success');
+  runQuiz(name,cls,subject,qs);
+ }catch(e){setStatus('studentStatus','टेस्ट शुरू नहीं हुआ: '+e.message,'error');}
+};
+
+function runQuiz(name,cls,subject,qs){
+ let n=0,answers=Array(qs.length).fill(null);const box=$('quiz');box.classList.remove('hidden');$('score').classList.add('hidden');
+ function draw(){
+  const q=qs[n];box.innerHTML=`<div class="pill">प्रश्न ${n+1}/${qs.length}</div><h3>${q.text}</h3>${q.options.map((v,i)=>`<label class="option"><input type="radio" name="ans" value="${i}" ${answers[n]===i?'checked':''}><span><b>${'ABCD'[i]}.</b> ${escapeHtml(v)}</span></label>`).join('')}<div class="row"><button class="light" id="prev" ${n===0?'disabled':''}>पिछला</button><button class="primary" id="next">${n===qs.length-1?'टेस्ट जमा करें':'अगला'}</button></div>`;
+  box.querySelectorAll('[name=ans]').forEach(x=>x.onchange=()=>answers[n]=Number(x.value));
+  $('prev').onclick=()=>{n--;draw();};$('next').onclick=()=>{if(n<qs.length-1){n++;draw();}else submit();};
+ }
+ async function submit(){
+  const score=qs.reduce((s,q,i)=>s+(answers[i]===q.correct?1:0),0),percent=Math.round(score/qs.length*100);
+  try{
+   await addDoc(collection(db,'results'),{studentName:name,class:cls,subject,score,total:qs.length,percent,createdAt:serverTimestamp()});
+   box.classList.add('hidden');const out=$('score');out.classList.remove('hidden');
+   out.innerHTML=`<h2>आपका रिजल्ट</h2><div class="grid"><div class="stat">प्राप्त अंक <b>${score}/${qs.length}</b></div><div class="stat">प्रतिशत <b>${percent}%</b></div></div><h3>उत्तर और व्याख्या</h3>${qs.map((q,i)=>`<p><b>${i+1}. ${escapeHtml(q.text)}</b><br><span class="muted">आपका उत्तर: ${answers[i]===null?'नहीं दिया':escapeHtml(q.options[answers[i]])}<br>सही उत्तर: ${escapeHtml(q.options[q.correct])}<br>${escapeHtml(q.explanation||'')}</span></p>`).join('')}<p class="notice">आपका स्कोर सार्वजनिक रैंकिंग में दिखाई देगा।</p>`;
+  }catch(e){alert('रिजल्ट सेव नहीं हुआ: '+e.message);}
+ }
+ draw();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('refreshRanks').onclick=loadRanks;
+async function loadRanks(){
+ const box=$('ranks');box.textContent='रैंकिंग लोड हो रही है…';
+ try{
+  const snap=await getDocs(query(collection(db,'results'),orderBy('percent','desc'),limit(100)));
+  const rows=snap.docs.map(d=>d.data());
+  if(!rows.length){box.textContent='अभी कोई परिणाम उपलब्ध नहीं है।';return;}
+  box.innerHTML=`<table><thead><tr><th>रैंक</th><th>नाम/उपनाम</th><th>कक्षा</th><th>विषय</th><th>अंक</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.studentName)}</td><td>${escapeHtml(r.class)}</td><td>${escapeHtml(r.subject)}</td><td>${r.score}/${r.total} (${r.percent}%)</td></tr>`).join('')}</tbody></table>`;
+ }catch(e){box.textContent='रैंकिंग लोड नहीं हुई: '+e.message;}
+}
+</script></body></html>
