@@ -1,16 +1,92 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#E3F2FD"><title>मैथिली शिक्षा केंद्र | Daily Test V7</title>
 <style>
-:root{--navy:#1565C0;--button-blue:#42A5F5;--page-blue:#E3F2FD;--gold:#e5b94f;--ink:#172235;--muted:#667085;--line:#e5e7eb}*{box-sizing:border-box}body{margin:0;background:var(--page-blue);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}header{background:linear-gradient(120deg,#102b4c,#245487);color:#fff;padding:20px 15px;border-bottom:4px solid var(--gold)}.wrap{max-width:950px;margin:auto;padding:0 14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:23px}h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#e5edf8;font-size:13px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.tab{background:#fff;color:var(--navy);border:1px solid var(--line)}.tab.active,button.primary{background:var(--button-blue);color:#fff}button.light{background:#eef2f7;color:var(--navy)}button.gold{background:var(--gold);color:#30230a}button.danger{background:#fee4e2;color:#912018}button:disabled{opacity:.5;cursor:not-allowed}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #18324d0a}h2{font-size:19px;color:var(--navy);margin:0 0 12px}h3{font-size:16px;line-height:1.65}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}label{display:block;font-weight:650;font-size:14px;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}textarea{min-height:75px}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#fff4d6;color:#6d4b00;padding:5px 9px;border-radius:30px;font-size:12px;font-weight:700}.option{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}.option input{width:auto;margin-top:4px}.option:has(input:checked){border-color:var(--navy);background:#f0f5fb}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.stat{background:#f7f9fc;padding:14px;border-radius:12px}.stat b{display:block;font-size:23px;color:var(--navy)}table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--navy)}.notice{background:#fff8e6;border:1px solid #f2d78d;border-radius:10px;padding:12px;font-size:13px;margin:10px 0}.status{font-size:13px;margin-top:10px;color:#475467;overflow-wrap:anywhere}.success{color:#087443}.error{color:#b42318}.qitem{border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}.qitem p{margin:6px 0}.checkline{display:flex;gap:10px;align-items:flex-start}.checkline input{width:auto;margin-top:5px}.result-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0;background:#fff;box-shadow:0 3px 12px #18324d0a}.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}.result-name{font-size:17px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}.result-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.result-badge{font-size:12px;font-weight:700;background:#eef2f7;color:var(--navy);padding:5px 9px;border-radius:20px;white-space:nowrap}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result-item{min-width:0;background:#f7f9fc;border-radius:9px;padding:9px}.result-label{font-size:12px;color:var(--muted);margin-bottom:3px}.result-value{font-size:14px;font-weight:650;overflow-wrap:anywhere;word-break:normal}.result-score{font-size:20px;color:var(--navy);font-weight:800}.result-percent{font-size:18px;color:#087443;font-weight:800}@media(min-width:700px){.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:380px){.result-grid{grid-template-columns:1fr}}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+:root{
+  --navy:#124B86;--blue:#318FE3;--blue-dark:#1767B2;--page:#EAF5FF;
+  --gold:#E8BE55;--ink:#182638;--muted:#64748B;--line:#DCE7F1;
+  --white:#FFFFFF;--soft:#F4F8FC;--green:#087A50;--red:#B42318;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#E5F2FF 0%,#F4F9FF 100%);color:var(--ink);
+ font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;font-size:16px;line-height:1.55}
+header{background:linear-gradient(115deg,#102E52 0%,#174D7F 55%,#23659A 100%);color:#fff;
+ padding:22px 15px 20px;border-bottom:5px solid var(--gold);box-shadow:0 5px 18px #12385b20}
+.wrap{width:min(100%,960px);margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;flex:0 0 58px;border:2px solid var(--gold);border-radius:50%;
+ display:grid;place-items:center;font-size:27px;background:#ffffff12;box-shadow:inset 0 0 0 4px #ffffff0b}
+h1{font-size:clamp(20px,5vw,27px);line-height:1.25;margin:0;font-weight:850;letter-spacing:.1px}
+header b{display:inline-block;margin-top:3px;font-size:14px;letter-spacing:1.4px;color:#F5D783}
+header p{margin:4px 0 0;color:#E5EFFA;font-size:13px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.tab,button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer;
+ transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+button:active,.tab:active{transform:scale(.98)}
+.tab{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 2px 7px #163b5b0a}
+.tab.active,button.primary{background:linear-gradient(135deg,#42A5F5,#2784D5);color:#fff;
+ box-shadow:0 4px 11px #318fe333}
+button.light{background:#EEF5FC;color:var(--navy);border:1px solid #DFEAF4}
+button.gold{background:linear-gradient(135deg,#F4D77F,#E7B944);color:#3C2B08}
+button.danger{background:#FDE8E7;color:#912018}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.card{background:var(--white);border:1px solid #E0EAF3;border-radius:20px;padding:20px;margin:15px 0;
+ box-shadow:0 8px 26px #173c5b0c}
+h2{font-size:clamp(19px,4.8vw,23px);color:var(--navy);margin:0 0 15px;font-weight:850}
+h3{font-size:17px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px}
+label{display:block;font-weight:750;font-size:14px;margin:12px 0 6px;color:#26374A}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #CBD8E5;border-radius:12px;
+ font:inherit;background:#FBFDFF;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#4299E1;box-shadow:0 0 0 3px #4299E126;background:#fff}
+input[readonly]{background:#F4F8FC;color:#526274}
+textarea{min-height:88px;resize:vertical}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:#FFF5D9;color:#73510A;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:750}
+.option{display:flex;gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer;background:#fff}
+.option input{width:auto;min-height:0;margin-top:5px}
+.option:has(input:checked){border-color:var(--blue);background:#F0F7FF;box-shadow:0 0 0 2px #318fe315}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.hidden{display:none!important}
+.stat{background:var(--soft);padding:16px;border-radius:14px;border:1px solid #E8EFF6}
+.stat b{display:block;font-size:24px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}
+td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--navy);background:#F5F9FD}
+.notice{background:#FFF9E9;border:1px solid #EEDB9C;border-left:4px solid var(--gold);
+ border-radius:13px;padding:13px 15px;font-size:14px;margin:12px 0;color:#354052}
+.status{font-size:13px;margin-top:10px;color:#475467;overflow-wrap:anywhere}
+.success{color:var(--green)}.error{color:var(--red)}
+.qitem{border:1px solid var(--line);padding:14px;border-radius:14px;margin:10px 0;background:#FCFDFF}
+.qitem p{margin:6px 0}
+.checkline{display:flex;gap:10px;align-items:flex-start}
+.checkline input{width:auto;min-height:0;margin-top:5px}
+.result-card{border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;background:#fff;box-shadow:0 4px 14px #18324d0a}
+.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:11px}
+.result-name{font-size:17px;font-weight:850;color:var(--navy);overflow-wrap:anywhere}
+.result-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.result-badge{font-size:12px;font-weight:750;background:#EAF3FC;color:var(--navy);padding:5px 10px;border-radius:20px;white-space:nowrap}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.result-item{min-width:0;background:#F4F8FC;border:1px solid #E9F0F6;border-radius:11px;padding:11px}
+.result-label{font-size:12px;color:var(--muted);margin-bottom:3px}
+.result-value{font-size:14px;font-weight:700;overflow-wrap:anywhere;word-break:normal}
+.result-score{font-size:21px;color:var(--navy);font-weight:850}
+.result-percent{font-size:19px;color:var(--green);font-weight:850}
+details{border-top:1px solid #EDF2F7;padding-top:14px}
+summary{padding:4px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 12px}
+@media(min-width:700px){.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:24px}}
+@media(max-width:420px){.wrap{padding:0 12px}.card{padding:16px;border-radius:17px}.brand{gap:11px}.logo{width:50px;height:50px;flex-basis:50px}.tab,button{padding:11px 13px;font-size:14px}.result-grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><div class="logo">📚</div><div><h1>मैथिली शिक्षा केंद्र</h1><b style="letter-spacing:1px;color:#f5cf70">DAILY TEST · V7.1</b><p>सीखते रहें | बढ़ते रहें | सफल बनें</p></div></div></div></header>
-<div class="wrap"><nav><button class="tab active" data-tab="student">विद्यार्थी टेस्ट</button><button class="tab" data-tab="leaderboard">सार्वजनिक रैंकिंग</button><button class="tab" data-tab="admin">Admin Login</button></nav><main><div class="notice"><b>V7.1:</b> विद्यार्थी स्वयं रजिस्ट्रेशन कर सकते हैं। रजिस्ट्रेशन के बाद अकाउंट सक्रिय होगा; Admin जरूरत पड़ने पर बंद कर सकता है।</div>
-<section id="student"><div class="card"><h2>विद्यार्थी लॉगिन</h2><div class="grid"><div><label>विद्यार्थी ID</label><input id="studentIdLogin" maxlength="24" placeholder="जैसे MSK001" autocomplete="username"></div><div><label>पासवर्ड</label><input id="studentPasswordLogin" type="password" autocomplete="current-password"></div></div><button class="primary" id="studentLogin">लॉगिन करें</button> <button class="light hidden" id="studentLogout">लॉगआउट</button><div id="studentAuthStatus" class="status">टेस्ट देने के लिए विद्यार्थी ID से लॉगिन करें।</div><details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">नया विद्यार्थी अकाउंट बनाएँ</summary><div class="notice">अपनी सही जानकारी भरें। ID बनने के बाद बदली नहीं जा सकेगी। पासवर्ड कम से कम 6 अक्षर का रखें।</div><div class="grid"><div><label>अपना नाम</label><input id="regName" maxlength="40" autocomplete="name"></div><div><label>अपनी Student ID चुनें</label><input id="regId" maxlength="24" placeholder="जैसे MSK002" autocomplete="username"></div><div><label>कक्षा</label><select id="regClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>पासवर्ड बनाएँ</label><input id="regPassword" type="password" minlength="6" autocomplete="new-password"></div><div><label>पासवर्ड दोबारा लिखें</label><input id="regPassword2" type="password" minlength="6" autocomplete="new-password"></div></div><button class="gold" id="studentRegister">रजिस्ट्रेशन करें</button><div id="registerStatus" class="status"></div></details></div><div class="card"><h2>उपलब्ध टेस्ट</h2><div class="grid"><div><label>विद्यार्थी का नाम</label><input id="sName" maxlength="40" placeholder="लॉगिन के बाद अपने आप आएगा" readonly></div><div><label>कक्षा</label><input id="sClass" readonly value="—"></div><div><label>विषय</label><select id="sSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div><div class="notice">विद्यार्थी का नाम और कक्षा Admin द्वारा पंजीकृत प्रोफाइल से आएँगे। टेस्ट देने से पहले ID से लॉगिन जरूरी है।</div><button class="primary" id="loadTests">टेस्ट दिखाएँ</button><div id="studentStatus" class="status"></div><div id="testList"></div></div><div id="quiz" class="card hidden"></div><div id="score" class="card hidden"></div></section>
+<div class="wrap"><nav><button class="tab active" data-tab="student">विद्यार्थी टेस्ट</button><button class="tab" data-tab="leaderboard">सार्वजनिक रैंकिंग</button><button class="tab" data-tab="admin">Admin Login</button></nav><main><div class="notice">विद्यार्थी अपनी ID और पासवर्ड से लॉगिन करके ऑनलाइन टेस्ट दें। नए विद्यार्थी पहले अपना अकाउंट बनाएँ।</div>
+<section id="student"><div class="card"><h2>विद्यार्थी लॉगिन</h2><div class="grid"><div><label>विद्यार्थी ID</label><input id="studentIdLogin" maxlength="24" placeholder="जैसे MSK001" autocomplete="username"></div><div><label>पासवर्ड</label><input id="studentPasswordLogin" type="password" autocomplete="current-password"></div></div><button class="primary" id="studentLogin">लॉगिन करें</button> <button class="light hidden" id="studentLogout">लॉगआउट</button><div id="studentAuthStatus" class="status">टेस्ट देने के लिए विद्यार्थी ID से लॉगिन करें।</div><details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">नया विद्यार्थी अकाउंट बनाएँ</summary><div class="notice">अपनी सही जानकारी भरें। ID बनने के बाद बदली नहीं जा सकेगी। पासवर्ड कम से कम 6 अक्षर का रखें।</div><div class="grid"><div><label>अपना नाम</label><input id="regName" maxlength="40" autocomplete="name"></div><div><label>अपनी Student ID चुनें</label><input id="regId" maxlength="24" placeholder="जैसे MSK002" autocomplete="username"></div><div><label>कक्षा</label><select id="regClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>पासवर्ड बनाएँ</label><input id="regPassword" type="password" minlength="6" autocomplete="new-password"></div><div><label>पासवर्ड दोबारा लिखें</label><input id="regPassword2" type="password" minlength="6" autocomplete="new-password"></div></div><button class="gold" id="studentRegister">रजिस्ट्रेशन करें</button><div id="registerStatus" class="status"></div></details></div><div class="card"><h2>उपलब्ध टेस्ट</h2><div class="grid"><div><label>विद्यार्थी का नाम</label><input id="sName" maxlength="40" placeholder="लॉगिन के बाद अपने आप आएगा" readonly></div><div><label>कक्षा</label><input id="sClass" readonly value="—"></div><div><label>विषय</label><select id="sSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div><div class="notice">लॉगिन करने के बाद अपनी कक्षा और विषय चुनें। उपलब्ध टेस्ट देखने के लिए ‘टेस्ट दिखाएँ’ पर क्लिक करें।</div><button class="primary" id="loadTests">टेस्ट दिखाएँ</button><div id="studentStatus" class="status"></div><div id="testList"></div></div><div id="quiz" class="card hidden"></div><div id="score" class="card hidden"></div></section>
 <section id="leaderboard" class="hidden"><div class="card"><h2>सार्वजनिक रैंकिंग</h2><p class="muted">हर विद्यार्थी का हर टेस्ट में सर्वश्रेष्ठ स्कोर दिखाया जाएगा।</p><button class="light" id="refreshRanks">रैंकिंग रीफ्रेश करें</button><div id="ranks" class="status">लोड करने के लिए बटन दबाएँ।</div></div></section>
 <section id="admin" class="hidden"><div class="card"><h2>Admin Login</h2><p class="muted">ईमेल/पासवर्ड या मोबाइल OTP से लॉगिन करें।</p><div class="row"><button class="tab active" id="emailMode">ईमेल लॉगिन</button><button class="tab" id="phoneMode">मोबाइल OTP</button></div><div id="emailBox"><label>Admin ईमेल</label><input id="email" type="email" autocomplete="username"><label>पासवर्ड</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="emailLogin">ईमेल से लॉगिन</button></div><div id="phoneBox" class="hidden"><label>Admin मोबाइल नंबर (देश कोड सहित)</label><input id="phone" placeholder="+91XXXXXXXXXX"><div id="recaptcha-container"></div><button class="primary" id="sendOtp">OTP भेजें</button><label>OTP</label><input id="otp" inputmode="numeric"><button class="primary" id="verifyOtp">OTP सत्यापित करें</button></div><div id="authStatus" class="status">Firebase से कनेक्शन जाँचा जा रहा है…</div></div>
 <div id="adminPanel" class="hidden">
 <div class="card"><h2>विद्यार्थी प्रबंधन</h2>
-<p class="muted">पहले Firebase Authentication में विद्यार्थी का अकाउंट बनाएँ। ईमेल ID का प्रारूप: STUDENTID@students.dailytest-app.com (उदाहरण: MSK001@students.dailytest-app.com)। फिर वही विद्यार्थी ID यहाँ दर्ज करके प्रोफाइल सेव करें।</p>
+<p class="muted">विद्यार्थी स्वयं रजिस्ट्रेशन करके सक्रिय अकाउंट बना सकते हैं। यहाँ उनकी प्रोफाइल, स्थिति और उपलब्ध रिकॉर्ड का प्रबंधन करें।</p>
 <div class="grid">
 <div><label>विद्यार्थी ID</label><input id="newStudentId" maxlength="24" placeholder="MSK001"></div>
 <div><label>विद्यार्थी का नाम</label><input id="newStudentName" maxlength="40"></div>
