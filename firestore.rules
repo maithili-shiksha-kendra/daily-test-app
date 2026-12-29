@@ -5,7 +5,30 @@ service cloud.firestore {
       return request.auth != null &&
         request.auth.uid in ['VwcjxWZoUIdohiW2LX9HLlFQZ9n2'];
     }
-    match /questions/{questionId} {
+      match /students/{studentId} {
+      allow read: if isAdmin() ||
+        (request.auth != null &&
+         resource.data.uid == request.auth.uid);
+
+      allow create: if isAdmin() ||
+        (request.auth != null &&
+         request.resource.data.uid == request.auth.uid &&
+         request.resource.data.studentId == studentId);
+
+      allow update: if isAdmin() ||
+        (request.auth != null &&
+         resource.data.uid == request.auth.uid &&
+         request.resource.data.uid == resource.data.uid &&
+         request.resource.data.diff(resource.data)
+           .affectedKeys()
+           .hasOnly([
+             'recoveryEmail',
+             'phoneNumber',
+             'updatedContactAt'
+           ]));
+
+      allow delete: if isAdmin();
+    }  match /questions/{questionId} {
       allow read: if (resource.data.active == true) || isAdmin();
       allow create, update, delete: if isAdmin();
     }
