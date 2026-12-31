@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123B73"><title>मैथिली शिक्षा केंद्र | Daily Test V11.3</title>
+<style>
+:root{
+  --navy:#102B50;--blue:#246BCE;--blue-dark:#174A91;--page:#EDF3FC;
+  --gold:#E8BE55;--ink:#17243A;--muted:#64748B;--line:#DCE7F1;
+  --white:#FFFFFF;--soft:#F4F8FC;--green:#087A50;--red:#B42318;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#E7EEFF 0%,transparent 34%),linear-gradient(180deg,#EEF3FC 0%,#F8FAFE 100%);color:var(--ink);
+ font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;font-size:16px;line-height:1.55}
+header{background:linear-gradient(120deg,#081D3A 0%,#123D78 55%,#1B5AB0 100%);color:#fff;
+ padding:22px 15px 20px;border-bottom:5px solid var(--gold);box-shadow:0 5px 18px #12385b20}
+.wrap{width:min(100%,960px);margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;flex:0 0 58px;border:2px solid var(--gold);border-radius:50%;
+ display:grid;place-items:center;font-size:27px;background:#ffffff12;box-shadow:inset 0 0 0 4px #ffffff0b}
+h1{font-size:clamp(20px,5vw,27px);line-height:1.25;margin:0;font-weight:850;letter-spacing:.1px}
+header b{display:inline-block;margin-top:3px;font-size:14px;letter-spacing:1.4px;color:#F5D783}
+header p{margin:4px 0 0;color:#E5EFFA;font-size:13px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.tab,button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer;
+ transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+button:active,.tab:active{transform:scale(.98)}
+.tab{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 2px 7px #163b5b0a}
+.tab.active,button.primary{background:linear-gradient(135deg,#246BCE,#164B9B);color:#fff;
+ box-shadow:0 4px 11px #318fe333}
+button.light{background:#EEF5FC;color:var(--navy);border:1px solid #DFEAF4}
+button.gold{background:linear-gradient(135deg,#F4D77F,#E7B944);color:#3C2B08}
+button.danger{background:#FDE8E7;color:#912018}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.card{background:var(--white);border:1px solid #E0EAF3;border-radius:20px;padding:20px;margin:15px 0;
+ box-shadow:0 10px 30px #102b5012}
+h2{font-size:clamp(19px,4.8vw,23px);color:var(--navy);margin:0 0 15px;font-weight:850}
+h3{font-size:17px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px}
+label{display:block;font-weight:750;font-size:14px;margin:12px 0 6px;color:#26374A}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #CBD8E5;border-radius:12px;
+ font:inherit;background:#FBFDFF;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#4299E1;box-shadow:0 0 0 3px #4299E126;background:#fff}
+input[readonly]{background:#F4F8FC;color:#526274}
+textarea{min-height:88px;resize:vertical}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:#FFF5D9;color:#73510A;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:750}
+.option{display:flex;gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer;background:#fff}
+.option input{width:auto;min-height:0;margin-top:5px}
+.option:has(input:checked){border-color:var(--blue);background:#F0F7FF;box-shadow:0 0 0 2px #318fe315}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.hidden{display:none!important}
+.stat{background:var(--soft);padding:16px;border-radius:14px;border:1px solid #E8EFF6}
+.stat b{display:block;font-size:24px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}
+td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--navy);background:#F5F9FD}
+.notice{background:#FFF9E9;border:1px solid #EEDB9C;border-left:4px solid var(--gold);
+ border-radius:13px;padding:13px 15px;font-size:14px;margin:12px 0;color:#354052}
+.status{font-size:13px;margin-top:10px;color:#475467;overflow-wrap:anywhere}
+.success{color:var(--green)}.error{color:var(--red)}
+.qitem{border:1px solid var(--line);padding:14px;border-radius:14px;margin:10px 0;background:#FCFDFF}
+.qitem p{margin:6px 0}
+.checkline{display:flex;gap:10px;align-items:flex-start}
+.checkline input{width:auto;min-height:0;margin-top:5px}
+.result-card{border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;background:#fff;box-shadow:0 4px 14px #18324d0a}
+.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:11px}
+.result-name{font-size:17px;font-weight:850;color:var(--navy);overflow-wrap:anywhere}
+.result-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.result-badge{font-size:12px;font-weight:750;background:#EAF3FC;color:var(--navy);padding:5px 10px;border-radius:20px;white-space:nowrap}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.result-item{min-width:0;background:#F4F8FC;border:1px solid #E9F0F6;border-radius:11px;padding:11px}
+.result-label{font-size:12px;color:var(--muted);margin-bottom:3px}
+.result-value{font-size:14px;font-weight:700;overflow-wrap:anywhere;word-break:normal}
+.result-score{font-size:21px;color:var(--navy);font-weight:850}
+.result-percent{font-size:19px;color:var(--green);font-weight:850}
+details{border-top:1px solid #EDF2F7;padding-top:14px}
+summary{padding:4px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 12px}
+@media(min-width:700px){.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:24px}}
+@media(max-width:420px){.wrap{padding:0 12px}.card{padding:16px;border-radius:17px}.brand{gap:11px}.logo{width:50px;height:50px;flex-basis:50px}.tab,button{padding:11px 13px;font-size:14px}.result-grid{grid-template-columns:1fr}}
+
+.hero{background:linear-gradient(125deg,#0B2447,#174B91 62%,#2368C4);color:#fff;border:1px solid #D9B85C;
+ border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 12px 30px #0b24471f}
+.hero h2{color:#fff;margin-bottom:5px}.hero p{color:#E5EDFA;margin:4px 0}
+.hero .pill{background:#F7E4A5;color:#4B3508}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.dashboard-tile{background:#fff;color:var(--ink);border:1px solid #E4D39C;border-radius:15px;padding:13px;min-width:0}
+.dashboard-tile b{display:block;font-size:23px;color:var(--navy);line-height:1.25}
+.dashboard-tile span{font-size:12px;color:var(--muted);font-weight:700}
+.timerbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFF7DF;
+ border:1px solid #E8C96E;border-radius:13px;padding:10px 13px;margin:12px 0;font-weight:850;color:#5B430D}
+.timerbar strong{font-variant-numeric:tabular-nums;font-size:20px}
+.review-correct{border-left:4px solid #15966A;padding:10px 12px;background:#F0FBF6;border-radius:10px;margin:9px 0}
+.review-wrong{border-left:4px solid #D14B43;padding:10px 12px;background:#FFF4F2;border-radius:10px;margin:9px 0}
+/* Keep review text dark inside the blue dashboard hero. */
+.hero .review-wrong,.hero .review-wrong b,.hero .review-wrong p{color:#17243A!important}
+.hero .review-wrong p{margin:7px 0;line-height:1.55}
+.hero .review-wrong b{color:#102B50!important}
+@media(max-width:420px){.dashboard-grid{grid-template-columns:1fr 1fr}.hero{padding:16px}}
+/* V11 professional mobile-first visual system */
+:root{--navy:#102B50;--blue:#1E5AA8;--blue-dark:#123B73;--gold:#D9AD43;--page:#F2F5FB;--line:#DFE7F1}
+body{background:linear-gradient(180deg,#EAF0F9 0%,#F7F9FC 38%,#F4F7FB 100%)}
+header{position:relative;padding:20px 15px 18px;background:linear-gradient(118deg,#091D3B 0%,#123B73 58%,#1C5AA6 100%);border-bottom:4px solid var(--gold)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:#ffffff25}
+.logo{background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 5px 18px #0003,inset 0 0 0 3px #ffffff0b}
+nav{position:sticky;top:0;z-index:20;padding:9px 0;margin:0 0 13px;background:#F3F6FBF2;backdrop-filter:blur(12px)}
+.tab{flex:1;min-width:0;padding:12px 10px;border-radius:13px;font-size:14px}
+.card{border:1px solid #E0E8F2;border-radius:19px;box-shadow:0 8px 24px #142e5010}
+.hero{border:1px solid #D8B65B;box-shadow:0 12px 28px #102B5018}
+button{min-height:44px}button.primary{background:linear-gradient(135deg,#2369C5,#164783)}
+input,select,textarea{background:#fff;border-color:#D4DFEB}
+.stat,.dashboard-tile{box-shadow:0 2px 8px #102B5008}
+.qitem{background:#fff;border-color:#E0E8F2}
+.result-card{box-shadow:0 6px 18px #102B500B}
+.section-kicker{font-size:12px;font-weight:850;letter-spacing:.7px;color:#9B741C;text-transform:uppercase}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.shortcut{display:flex;align-items:center;gap:10px;text-align:left;padding:13px;border-radius:15px;background:#fff;border:1px solid #E3EAF3;color:var(--navy);box-shadow:0 3px 12px #102B5009}
+.shortcut .shortcut-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#EDF4FF;color:#1C5599;font-size:18px;flex:0 0 37px}
+.shortcut b{display:block;font-size:13px}.shortcut small{display:block;color:#64748B;font-size:11px;margin-top:1px}
+.history-topic{border-left:4px solid var(--gold);padding:12px 13px;margin:9px 0;border-radius:11px;background:#F8FAFD}
+@media(max-width:420px){.wrap{padding:0 11px}.tab{font-size:12px;padding:11px 6px}.home-shortcuts{gap:8px}.shortcut{padding:10px}.shortcut .shortcut-icon{width:32px;height:32px;flex-basis:32px}}
+
+
+
+/* ===== MSK V11.1 PROFESSIONAL UI POLISH ===== */
+:root{
+ --navy:#102B50;--blue:#1F5FBF;--blue-dark:#143F7C;--gold:#DDB64F;
+ --page:#F2F5FA;--ink:#18263B;--muted:#64748B;--line:#DCE5F0;
+}
+body{background:linear-gradient(180deg,#F0F4FA 0%,#F8FAFD 46%,#F2F5FA 100%);line-height:1.6}
+header{padding:25px 16px 22px;background:
+ radial-gradient(circle at 90% 8%,#ffffff18 0 2px,transparent 3px),
+ linear-gradient(118deg,#081B36 0%,#123B73 56%,#1D5BA8 100%);
+ border-bottom:4px solid var(--gold)}
+header .wrap{max-width:1120px}
+.brand{gap:16px}
+.logo{width:62px;height:62px;flex-basis:62px;border:2px solid #E8C65F;background:#ffffff12}
+header h1{font-size:clamp(22px,4vw,30px);letter-spacing:.15px}
+header b{font-size:12px;letter-spacing:1.8px}
+header p{font-size:13px;color:#DCE8F8}
+.wrap{width:min(100%,1120px);padding-left:18px;padding-right:18px}
+nav{gap:8px;padding:10px 12px;margin:0 0 18px;border:1px solid #DFE7F1;
+ border-radius:0 0 18px 18px;box-shadow:0 7px 18px #132b4b0b}
+.tab{min-height:44px;border:1px solid #DCE5F0;border-radius:12px;background:#fff;
+ font-size:13px;font-weight:800;box-shadow:0 2px 5px #102b5008}
+.tab.active{border-color:#1F5FBF;background:linear-gradient(135deg,#286BC8,#174783);
+ color:#fff;box-shadow:0 5px 13px #1F5FBF30}
+.card{padding:22px;margin:17px 0;border:1px solid #DFE7F0;border-radius:20px;
+ background:linear-gradient(180deg,#fff 0%,#FDFEFF 100%);box-shadow:0 9px 26px #122b4b0b}
+.card h2{display:flex;align-items:center;gap:9px;padding-bottom:12px;margin-bottom:17px;
+ border-bottom:1px solid #E9EEF5;color:#143B70;font-size:clamp(19px,3vw,23px)}
+.card h3{color:#1B3F6E;font-size:17px;font-weight:800}
+.hero{padding:23px;background:linear-gradient(125deg,#0A2346 0%,#174B91 60%,#2469BD 100%);
+ border:1px solid #DDB64F;border-radius:22px;box-shadow:0 14px 30px #102B5020}
+.hero h2{border:0;padding:0;margin:0 0 7px}
+.dashboard-grid{gap:12px}
+.dashboard-tile{padding:16px;border:1px solid #E7D7A6;border-radius:16px;
+ box-shadow:0 4px 13px #102B5009}
+.dashboard-tile b{font-size:clamp(21px,3vw,27px);letter-spacing:-.4px}
+.dashboard-tile span{font-size:12px;line-height:1.4}
+.home-shortcuts{gap:12px}
+.shortcut{min-height:68px;padding:14px;border-radius:16px;border-color:#DCE6F1;
+ box-shadow:0 4px 12px #102B5008;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.shortcut:hover{transform:translateY(-2px);border-color:#B9CDE8;box-shadow:0 8px 18px #102B5013}
+.shortcut .shortcut-icon{width:40px;height:40px;flex-basis:40px;border-radius:13px;background:#EAF2FF}
+.shortcut b{font-size:14px;color:#163D72}.shortcut small{font-size:11px}
+button{min-height:46px;padding:12px 17px;border-radius:12px;font-weight:800;letter-spacing:.05px}
+button.primary{background:linear-gradient(135deg,#286BC8,#164783);box-shadow:0 5px 12px #1F5FBF2B}
+button.gold{background:linear-gradient(135deg,#F4D77F,#DDB64F);box-shadow:0 4px 10px #C49A2B20}
+button.light{background:#F1F5FA;border-color:#DCE5EF}
+button:hover:not(:disabled){filter:brightness(1.025);box-shadow:0 6px 14px #102B5018}
+input,select,textarea{border:1.5px solid #CCD8E6;border-radius:12px;min-height:49px;padding:12px 14px;
+ background:#fff;box-shadow:inset 0 1px 2px #102B5005}
+input:focus,select:focus,textarea:focus{border-color:#397BCB;box-shadow:0 0 0 3px #397BCB20}
+label{font-size:13px;font-weight:800;color:#30435C;margin-top:14px}
+.notice{border-radius:13px;padding:13px 15px;background:#FFF9E9;border-color:#EEDDA9}
+.status{line-height:1.55}
+.stat{border-radius:15px;border-color:#E1EAF3;background:#F6F9FD}
+.qitem{border-radius:15px;padding:16px;border-color:#DDE6F0}
+.option{border-radius:13px;padding:14px}
+.result-card{border-radius:17px;padding:17px;border-color:#DCE6F0}
+.result-item{border-radius:12px;background:#F5F8FC}
+.history-topic{border-radius:13px;background:#F7F9FC}
+table{border:1px solid #E2E9F1;border-radius:12px;overflow:hidden}
+th{background:#EEF4FB;color:#173E73;font-weight:850}
+td,th{padding:12px 13px}
+details{border-top:1px solid #E7EDF4}
+summary{cursor:pointer;font-weight:800;color:#174783}
+footer{margin-top:22px;border-top:1px solid #E3EAF2;background:#F7F9FC}
+:focus-visible{outline:3px solid #DDB64F;outline-offset:2px}
+@media(min-width:760px){
+ .dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #adminPanel>.card{padding:24px}
+}
+@media(max-width:600px){
+ header{padding:19px 12px 17px}
+ .wrap{padding-left:12px;padding-right:12px}
+ nav{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;
+  border-radius:0 0 14px 14px;padding:8px 10px;gap:7px}
+ .tab{flex:0 0 auto;white-space:nowrap;padding:10px 13px;font-size:13px}
+ .card{padding:16px;margin:13px 0;border-radius:17px}
+ .hero{padding:17px}
+ .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .dashboard-tile{padding:12px}
+ .dashboard-tile b{font-size:21px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .shortcut{padding:10px;min-height:62px;gap:8px}
+ .shortcut .shortcut-icon{width:34px;height:34px;flex-basis:34px}
+ .shortcut b{font-size:12px}.shortcut small{font-size:10px}
+ .row{gap:8px}
+ .row>*{flex:1 1 100%}
+ button{width:auto;max-width:100%}
+ .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ .brand{gap:10px}.logo{width:46px;height:46px;flex-basis:46px;font-size:22px}
+ .dashboard-tile span{font-size:11px}
+ .result-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+/* ===== END MSK V11.1 PROFESSIONAL UI POLISH ===== */
+
+
+
+/* ===== MSK V11.2 PREMIUM EDITION ===== */
+:root{
+ --msk-ink:#14243A;--msk-blue:#174A8B;--msk-blue2:#246BC3;
+ --msk-gold:#E4BF61;--msk-glass:#FFFFFFE8;
+}
+body{
+ background:
+ radial-gradient(ellipse at 8% 0%,#E1EBFA 0%,transparent 34%),
+ radial-gradient(ellipse at 96% 18%,#F9EFD5 0%,transparent 24%),
+ linear-gradient(180deg,#EEF3FA 0%,#F8FAFD 52%,#EDF2F8 100%);
+ color:var(--msk-ink);
+}
+header{
+ isolation:isolate;overflow:hidden;
+ background:linear-gradient(118deg,#071B36 0%,#123B73 48%,#1E61AD 100%);
+ box-shadow:0 12px 30px #0B2A501F;
+}
+header:before{
+ content:"";position:absolute;z-index:-1;width:290px;height:290px;right:-100px;top:-175px;
+ border:1px solid #FFFFFF20;border-radius:50%;
+ box-shadow:0 0 0 26px #FFFFFF08,0 0 0 54px #FFFFFF05;
+}
+header:after{
+ content:"";position:absolute;z-index:-1;width:180px;height:180px;right:18%;bottom:-150px;
+ border:1px solid #E9C96D35;border-radius:50%;box-shadow:0 0 0 24px #E9C96D0A;
+}
+header .brand>div:last-child{min-width:0}
+header h1{text-shadow:0 2px 12px #0003}
+header b{display:inline-flex;align-items:center;gap:7px}
+header b:before{content:"";width:18px;height:2px;border-radius:2px;background:var(--gold)}
+.logo{position:relative;overflow:hidden;background:linear-gradient(145deg,#FFFFFF25,#FFFFFF08);
+ box-shadow:0 8px 22px #0003,inset 0 0 0 4px #FFFFFF0A}
+.logo:after{content:"";position:absolute;inset:5px;border:1px solid #E8C65F70;border-radius:50%}
+nav{
+ border:1px solid #DCE5F0;border-radius:0 0 18px 18px;
+ box-shadow:0 8px 22px #132B4B0D;
+}
+.tab{font-weight:850;letter-spacing:.1px}
+.tab.active{position:relative;overflow:hidden}
+.tab.active:after{
+ content:"";position:absolute;left:18%;right:18%;bottom:4px;height:2px;
+ background:#F5D77D;border-radius:2px;
+}
+.notice{box-shadow:0 3px 12px #A9822510}
+.card{
+ position:relative;overflow:hidden;
+ border:1px solid #DFE7F1;
+ box-shadow:0 8px 25px #142E500C,0 1px 2px #142E5006;
+}
+.card:focus-within{border-color:#B8CBE4}
+.card h2{letter-spacing:.05px}
+.card h2:before{
+ content:"";width:4px;height:22px;flex:0 0 4px;border-radius:5px;
+ background:linear-gradient(180deg,#E7C765,#B78A2B);
+}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(122deg,#081F40 0%,#123F7B 52%,#2168B9 100%);
+}
+.hero:before{
+ content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-95px;top:-115px;
+ border:1px solid #FFFFFF20;border-radius:50%;
+ box-shadow:0 0 0 22px #FFFFFF08,0 0 0 46px #FFFFFF05;
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;width:145px;height:145px;left:-85px;bottom:-100px;
+ border:1px solid #F1D27B30;border-radius:50%;
+}
+.hero>.pill{box-shadow:0 2px 8px #0002;letter-spacing:.35px}
+.dashboard-tile{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#FFFFFF 0%,#F7FAFE 100%);
+ border:1px solid #E7D8AE;
+ box-shadow:0 5px 15px #081F4010;
+}
+.dashboard-tile:before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+ background:linear-gradient(180deg,#E6C45F,#C89D3C);
+}
+.dashboard-tile b{font-variant-numeric:tabular-nums}
+.home-shortcuts .shortcut{
+ position:relative;overflow:hidden;min-height:70px;
+ border:1px solid #E0E8F2;
+ box-shadow:0 5px 14px #102B500A;
+}
+.home-shortcuts .shortcut:active{transform:translateY(1px)}
+.shortcut .shortcut-icon{
+ background:linear-gradient(145deg,#EAF2FF,#F5F8FE);
+ border:1px solid #DCE8F8;
+}
+input,select,textarea{
+ box-shadow:0 2px 5px #102B5005;
+}
+input:focus,select:focus,textarea:focus{
+ box-shadow:0 0 0 3px #397BCB1C,0 3px 9px #102B5008;
+}
+button{font-weight:850}
+button.primary{background:linear-gradient(115deg,#286FCB,#164783)}
+button.gold{background:linear-gradient(115deg,#F7E19A,#DDB64F)}
+button.light{border:1px solid #DFE7F0}
+button:focus-visible,.tab:focus-visible{outline:3px solid #DDB64F;outline-offset:3px}
+.result-card,.qitem{
+ box-shadow:0 5px 15px #102B5009;
+}
+.result-badge{border:1px solid #DCE8F6}
+.result-score,.result-percent{font-variant-numeric:tabular-nums}
+#adminPanel>.card{
+ border-top:3px solid #DAB653;
+}
+#studentAdminList{
+ overflow-x:auto;border-radius:13px;
+}
+#studentAdminList table{
+ min-width:560px;background:#fff;
+}
+#bankList,#adminTests,#adminResultList{
+ display:grid;gap:10px;
+}
+#bankList .qitem,#adminTests .result-card,#adminResultList .result-card{
+ margin:0;
+}
+#progressReport,#topperReport,#testWiseReport,
+#studentHistoryList,#studentSubjectStats{
+ overflow-wrap:anywhere;
+}
+footer{
+ border-top:1px solid #E0E7F0;
+ background:linear-gradient(180deg,#F8FAFD,#EEF3F9);
+}
+@media(min-width:760px){
+ .wrap{width:min(100%,1160px)}
+ .card{padding:25px}
+ .hero{padding:26px}
+ .home-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ header{padding:20px 13px 18px}
+ .brand{gap:12px}
+ .logo{width:54px;height:54px;flex-basis:54px}
+ .wrap{padding-left:12px;padding-right:12px}
+ nav{margin-bottom:14px}
+ .card{padding:16px;margin:13px 0}
+ .card h2{font-size:19px}
+ .hero{padding:17px}
+ .dashboard-grid{gap:9px}
+ .dashboard-tile{padding:13px 11px}
+ .home-shortcuts{gap:8px}
+ .shortcut{min-height:65px;padding:10px}
+ #studentAdminList table{min-width:530px}
+ .result-card{padding:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card,.shortcut,.dashboard-tile{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+ .card:hover{box-shadow:0 11px 28px #142E5012}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.shortcut,.dashboard-tile{transition:none!important}
+}
+/* ===== END MSK V11.2 PREMIUM EDITION ===== */
+
+/* ===== V11.3 ranking controls ===== */
+#leaderboard .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#leaderboard table{min-width:620px}
+#leaderboard .card{overflow:hidden}
+@media(max-width:480px){#leaderboard .grid{grid-template-columns:1fr}#leaderboard #ranks{overflow-x:auto}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><div class="logo">📚</div><div><h1>मैथिली शिक्षा केंद्र</h1><b style="letter-spacing:1px;color:#f5cf70">DAILY TEST · V11.3</b><p>सीखते रहें | बढ़ते रहें | सफल बनें</p></div></div></div></header>
+<div class="wrap"><nav><button class="tab active" data-tab="student">विद्यार्थी टेस्ट</button><button class="tab" data-tab="leaderboard">सार्वजनिक रैंकिंग</button><button class="tab" data-tab="admin">Admin Login</button></nav><main><div class="notice">विद्यार्थी अपनी ID और पासवर्ड से लॉगिन करके ऑनलाइन टेस्ट दें। नए विद्यार्थी पहले अपना अकाउंट बनाएँ।</div>
+<section id="student"><div class="card"><h2>विद्यार्थी लॉगिन</h2><div class="grid"><div><label>विद्यार्थी ID</label><input id="studentIdLogin" maxlength="24" placeholder="जैसे MSK001" autocomplete="username"></div><div><label>वास्तविक ईमेल (यदि Firebase में जोड़ा है)</label><input id="studentLoginEmail" type="email" placeholder="name@example.com" autocomplete="email"></div><div><label>पासवर्ड</label><input id="studentPasswordLogin" type="password" autocomplete="current-password"></div></div><label class="checkline" style="margin:10px 0"><input id="rememberStudent" type="checkbox" checked><span>इस डिवाइस पर लॉगिन याद रखें</span></label><button class="primary" id="studentLogin">लॉगिन करें</button> <button class="light" id="studentForgotPassword" type="button">पासवर्ड भूल गए?</button> <button class="light hidden" id="studentLogout">लॉगआउट</button><div id="studentAuthStatus" class="status">टेस्ट देने के लिए विद्यार्थी ID से लॉगिन करें।</div><details id="studentEmailUpdateBox" style="margin-top:12px"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">पुराने विद्यार्थी अपना ईमेल जोड़ें / बदलें</summary><p class="muted">लॉगिन करने के बाद अपना वास्तविक ईमेल जोड़ें। Gmail सत्यापित होने के बाद अगली बार Student ID, वास्तविक Gmail और वही पासवर्ड डालें। पासवर्ड भूलने पर रीसेट लिंक इसी Gmail पर आएगा।</p><label>वास्तविक ईमेल (पासवर्ड रीसेट के लिए)</label><input id="studentRecoveryEmail" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email"><label>मोबाइल नंबर (संपर्क के लिए)</label><input id="studentRecoveryPhone" type="tel" maxlength="16" placeholder="10 अंकों का मोबाइल नंबर" autocomplete="tel"><button class="gold" id="saveStudentEmail" type="button">ईमेल / मोबाइल सेव करें</button><div id="studentEmailStatus" class="status">पहले अपने Student ID से लॉगिन करें। ईमेल पर पासवर्ड रीसेट लिंक आएगा; मोबाइल नंबर अभी संपर्क विवरण के रूप में सेव होगा, OTP सुविधा नहीं।</div></details><details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">नया विद्यार्थी अकाउंट बनाएँ</summary><div class="notice">अपनी सही जानकारी और चालू ईमेल भरें। ID बनने के बाद बदली नहीं जा सकेगी। पासवर्ड कम से कम 6 अक्षर का रखें।</div><div class="grid"><div><label>अपना नाम</label><input id="regName" maxlength="40" autocomplete="name"></div><div><label>अपनी Student ID चुनें</label><input id="regId" maxlength="24" placeholder="जैसे MSK002" autocomplete="username"></div><div><label>वास्तविक ईमेल (वैकल्पिक)</label><input id="regEmail" type="email" maxlength="120" placeholder="Gmail हो तो लिखें, नहीं तो खाली छोड़ें" autocomplete="email"></div><div><label>कक्षा</label><select id="regClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>पासवर्ड बनाएँ</label><input id="regPassword" type="password" minlength="6" autocomplete="new-password"></div><div><label>पासवर्ड दोबारा लिखें</label><input id="regPassword2" type="password" minlength="6" autocomplete="new-password"></div></div><button class="gold" id="studentRegister">रजिस्ट्रेशन करें</button><div id="registerStatus" class="status"></div></details></div><div class="hero" id="studentWelcome"><span class="pill">MSK LEARNING ZONE · V11.3</span><h2>आपका स्मार्ट स्टडी डैशबोर्ड</h2><p id="welcomeLine">लॉगिन के बाद आपकी पढ़ाई की प्रगति यहाँ दिखेगी।</p><div class="dashboard-grid"><div class="dashboard-tile"><b id="dashTests">—</b><span>कुल टेस्ट प्रयास</span></div><div class="dashboard-tile"><b id="dashAverage">—</b><span>औसत प्रतिशत</span></div><div class="dashboard-tile"><b id="dashBest">—</b><span>सर्वश्रेष्ठ स्कोर</span></div><div class="dashboard-tile"><b id="dashRecent">—</b><span>हाल का टेस्ट</span></div></div><button class="gold" id="refreshMyProgress" type="button" style="margin-top:14px">मेरी प्रगति देखें</button><div id="myProgressStatus" class="status" style="color:#fff"></div><div id="progressChart" class="dashboard-tile" style="margin-top:12px;color:#17243A"><b style="font-size:16px">आपकी टेस्ट प्रगति</b><div class="muted">प्रगति देखने के लिए बटन दबाएँ।</div></div><div id="mistakeReview" class="dashboard-tile" style="margin-top:10px;color:#17243A"><b style="font-size:16px">गलत प्रश्नों का अभ्यास</b><div class="muted">टेस्ट के बाद गलत प्रश्न यहाँ सेव होंगे।</div></div><div class="home-shortcuts"><button class="shortcut" type="button" onclick="document.getElementById('loadTests').scrollIntoView({behavior:'smooth',block:'center'})"><span class="shortcut-icon">📝</span><span><b>ऑनलाइन टेस्ट</b><small>उपलब्ध टेस्ट देखें</small></span></button><button class="shortcut" type="button" onclick="document.getElementById('aiTopicCard').scrollIntoView({behavior:'smooth',block:'center'})"><span class="shortcut-icon">🎯</span><span><b>टॉपिक क्विज़</b><small>अध्याय अनुसार अभ्यास</small></span></button></div></div><div class="card" id="myTopicHistoryCard"><div class="section-kicker">आपकी पढ़ाई का रिकॉर्ड</div><h2>मेरी टॉपिक क्विज़ हिस्ट्री</h2><p class="muted">आपके पूरे किए गए Topic Quiz, अंक और प्रतिशत यहाँ दिखेंगे। यह रिकॉर्ड केवल आपके लॉगिन में उपलब्ध होगा।</p><button class="primary" id="loadMyTopicHistory" type="button">मेरी क्विज़ हिस्ट्री देखें</button><div id="myTopicHistoryStatus" class="status">लॉगिन करने के बाद अपनी क्विज़ हिस्ट्री देखें।</div><div id="myTopicHistoryList"></div></div><div class="card"><h2>उपलब्ध टेस्ट</h2><div class="grid"><div><label>विद्यार्थी का नाम</label><input id="sName" maxlength="40" placeholder="लॉगिन के बाद अपने आप आएगा" readonly></div><div><label>कक्षा</label><input id="sClass" readonly value="—"></div><div><label>विषय</label><select id="sSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div><div class="notice">लॉगिन करने के बाद अपनी कक्षा और विषय चुनें। उपलब्ध टेस्ट देखने के लिए ‘टेस्ट दिखाएँ’ पर क्लिक करें।</div><button class="primary" id="loadTests">टेस्ट दिखाएँ</button><div id="studentStatus" class="status"></div><label>अध्याय के अनुसार टेस्ट छाँटें</label><input id="studentChapterFilter" placeholder="अध्याय का नाम लिखें (वैकल्पिक)"><div id="testList"></div></div><div class="card" id="aiTopicCard"><h2>स्मार्ट टॉपिक क्विज़</h2><p class="muted">किसी अध्याय या टॉपिक का नाम लिखें या बोलें। प्रश्न बैंक से उस टॉपिक के 10 MCQ चुनेगा। यह अभ्यास अलग रहेगा और आपके परीक्षा रिकॉर्ड/रैंकिंग को नहीं बदलेगा।</p><label>कक्षा</label><select id="aiClass"><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option></select><label>विषय</label><select id="aiSubject"><option>गणित</option><option selected>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select><label>टॉपिक / अध्याय</label><textarea id="aiTopic" maxlength="180" placeholder="जैसे: विद्युत धारा, बहुपद, प्रकाश..."></textarea><div class="row"><button class="light" id="aiSpeak" type="button">🎙️ बोलकर लिखें</button><button class="primary" id="aiGenerate" type="button">क्विज़ शुरू करें</button></div><div id="aiStatus" class="status">क्विज़ शुरू करने के लिए लॉगिन करें और टॉपिक लिखें।</div><div id="aiQuiz" class="hidden"></div></div><div id="quiz" class="card hidden"></div><div id="score" class="card hidden"></div></section>
+<section id="leaderboard" class="hidden"><div class="card"><h2>सार्वजनिक रैंकिंग</h2><p class="muted">कक्षा और विषय चुनकर सार्वजनिक रैंकिंग देखें। हर विद्यार्थी का सर्वश्रेष्ठ स्कोर दिखाया जाएगा।</p>
+<div class="grid" style="margin:12px 0">
+<div><label for="publicRankClass">कक्षा चुनें</label><select id="publicRankClass"><option value="">सभी कक्षाएँ</option><option value="6">कक्षा 6</option><option value="7">कक्षा 7</option><option value="8">कक्षा 8</option><option value="9">कक्षा 9</option><option value="10">कक्षा 10</option></select></div>
+<div><label for="publicRankSubject">विषय चुनें</label><select id="publicRankSubject"><option value="">सभी विषय</option><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div>
+</div><button class="primary" id="refreshRanks">रैंकिंग दिखाएँ</button><div id="ranks" class="status">लोड करने के लिए बटन दबाएँ।</div></div></section>
+<section id="admin" class="hidden"><div class="card"><h2>Admin Login</h2><p class="muted">ईमेल/पासवर्ड या मोबाइल OTP से लॉगिन करें।</p><div class="row"><button class="tab active" id="emailMode">ईमेल लॉगिन</button><button class="tab" id="phoneMode">मोबाइल OTP</button></div><div id="emailBox"><label>Admin ईमेल</label><input id="email" type="email" autocomplete="username"><label>पासवर्ड</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="emailLogin">ईमेल से लॉगिन</button></div><div id="phoneBox" class="hidden"><label>Admin मोबाइल नंबर (देश कोड सहित)</label><input id="phone" placeholder="+91XXXXXXXXXX"><div id="recaptcha-container"></div><button class="primary" id="sendOtp">OTP भेजें</button><label>OTP</label><input id="otp" inputmode="numeric"><button class="primary" id="verifyOtp">OTP सत्यापित करें</button></div><div id="authStatus" class="status">Firebase से कनेक्शन जाँचा जा रहा है…</div></div>
+<div id="adminPanel" class="hidden">
+<div class="card"><h2>विद्यार्थी प्रबंधन</h2>
+<p class="muted">विद्यार्थी स्वयं रजिस्ट्रेशन करके सक्रिय अकाउंट बना सकते हैं। यहाँ उनकी प्रोफाइल, स्थिति और उपलब्ध रिकॉर्ड का प्रबंधन करें।</p>
+<div class="grid">
+<div><label>विद्यार्थी ID</label><input id="newStudentId" maxlength="24" placeholder="MSK001"></div>
+<div><label>विद्यार्थी का नाम</label><input id="newStudentName" maxlength="40"></div>
+<div><label>कक्षा</label><select id="newStudentClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div><label>सेक्शन (वैकल्पिक)</label><input id="newStudentSection" maxlength="12" placeholder="A"></div>
+</div>
+<button class="primary" id="addStudentProfile">विद्यार्थी प्रोफाइल सेव करें</button>
+<button class="light" id="refreshStudents">सूची रीफ्रेश करें</button>
+<div id="studentAdminStatus" class="status"></div>
+<div id="studentAdminList"></div>
+</div>
+<div class="card"><h2>1. प्रश्न बैंक</h2><p class="muted">यहाँ प्रश्न जोड़ें, संपादित करें या हटाएँ। प्रश्न बैंक में बदलाव से पहले प्रकाशित टेस्ट नहीं बदलेंगे।</p><div class="grid"><div><label>कक्षा</label><select id="qClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>विषय</label><select id="qSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div><label>प्रश्न</label><textarea id="question" maxlength="1200"></textarea><div class="grid"><div><label>विकल्प A</label><input id="a" maxlength="300"></div><div><label>विकल्प B</label><input id="b" maxlength="300"></div><div><label>विकल्प C</label><input id="c" maxlength="300"></div><div><label>विकल्प D</label><input id="d" maxlength="300"></div></div><label>सही विकल्प</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><label>व्याख्या</label><textarea id="explain" maxlength="1200"></textarea><label class="checkline"><input id="active" type="checkbox" checked> प्रश्न बैंक में उपलब्ध रखें</label><div class="row"><button class="primary" id="saveQuestion">प्रश्न सेव करें</button><button class="light hidden" id="cancelQuestionEdit">संपादन रद्द करें</button></div><button class="light" id="refreshBank">प्रश्न बैंक रीफ्रेश करें</button><div id="bankList"></div></div>
+<div class="card"><h2>2. नया टेस्ट तैयार करें</h2><p class="muted">कक्षा और विषय के प्रश्न बैंक से चुनें। टेस्ट बनते समय प्रश्नों की कॉपी सुरक्षित होगी; बाद में प्रश्न बैंक बदलने से प्रकाशित टेस्ट नहीं बदलेगा।</p><div class="grid"><div><label>टेस्ट का नाम</label><input id="testTitle" maxlength="80" placeholder="जैसे: 27 दिसंबर विज्ञान टेस्ट"></div><div><label>टेस्ट मोड</label><select id="testMode"><option value="practice">अभ्यास टेस्ट — कई प्रयास</option><option value="exam">परीक्षा टेस्ट — पहला प्रयास मान्य</option></select></div><div><label>टेस्ट की तारीख</label><input id="testDate" type="date"></div><div><label>अध्याय / चैप्टर</label><input id="testChapter" maxlength="80" placeholder="जैसे: बहुपद / प्रकाश"></div><div><label>समय सीमा (मिनट)</label><input id="testDuration" type="number" min="1" max="180" value="30"></div><div><label>कक्षा</label><select id="testClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>विषय</label><select id="testSubject"><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div><button class="light" id="loadBankForTest">प्रश्न चुनने के लिए सूची दिखाएँ</button><div id="testQuestionChoices"></div><button class="primary" id="createTest">चुने हुए प्रश्नों से टेस्ट प्रकाशित करें</button> <button class="light hidden" id="cancelTestEdit">संपादन रद्द करें</button><div id="testCreateStatus" class="status"></div></div>
+<div class="card"><h2>3. प्रकाशित टेस्ट</h2><button class="light" id="refreshAdminTests">टेस्ट सूची रीफ्रेश करें</button><div id="adminTests"></div></div>
+<div class="card"><h2>4. विद्यार्थी रिजल्ट मैनेजमेंट</h2>
+<p class="muted">सभी पुराने और नए टेस्ट प्रयास यहाँ कार्ड के रूप में दिखेंगे। विद्यार्थी ID, कक्षा और विषय से छाँट सकते हैं। रिकॉर्ड केवल देखे जा सकते हैं; इस स्क्रीन से कोई रिजल्ट हटाया या बदला नहीं जाएगा।</p>
+<div class="grid">
+<div><label>विद्यार्थी ID / नाम</label><input id="resultSearch" placeholder="जैसे MSK001 या Ganpati"></div>
+<div><label>कक्षा</label><select id="resultClass"><option value="">सभी कक्षाएँ</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div><label>विषय</label><select id="resultSubject"><option value="">सभी विषय</option><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div>
+</div>
+<div class="row"><button class="primary" id="loadAdminResults">रिजल्ट लोड करें</button><button class="light" id="clearResultFilters">फ़िल्टर हटाएँ</button></div>
+<div class="notice">टॉपिक क्विज़ रिकॉर्ड को हटाए बिना विद्यार्थी की क्विज़ हिस्ट्री से छिपाया या दोबारा दिखाया जा सकता है। सामान्य टेस्ट के लिए रैंकिंग छिपाने का विकल्प अलग रहेगा।</div><div id="adminResultSummary" class="status">रिजल्ट देखने के लिए बटन दबाएँ।</div><div id="adminResultList"></div>
+<div class="card" style="background:#f8fafc;margin-top:18px"><h2>5. विद्यार्थी टेस्ट इतिहास और विषयवार प्रदर्शन</h2>
+<p class="muted">पहले ऊपर “रिजल्ट लोड करें” दबाएँ। फिर विद्यार्थी ID या नाम लिखकर उसका पूरा टेस्ट इतिहास और विषयवार औसत प्रदर्शन देखें।</p>
+<label>विद्यार्थी ID / नाम</label><input id="historySearch" placeholder="जैसे MSK001 या Ganpati">
+<button class="primary" id="loadStudentHistory" style="margin-top:10px">इतिहास और प्रदर्शन देखें</button>
+<div id="studentHistorySummary" class="status">विद्यार्थी चुनने के बाद विवरण यहाँ दिखेगा।</div>
+<div id="studentSubjectStats"></div><div id="studentHistoryList"></div>
+</div>
+<div class="card"><h2>6. विद्यार्थी प्रोग्रेस रिपोर्ट</h2><p class="muted">किसी विद्यार्थी के लगातार टेस्ट प्रयासों की तुलना और सुधार/गिरावट देखें। पहले रिजल्ट लोड करें।</p><label>विद्यार्थी ID / नाम</label><input id="progressSearch" placeholder="जैसे MSK001 या Ganpati"><button class="primary" id="showProgress" style="margin-top:10px">प्रोग्रेस देखें</button><div id="progressReport"></div></div>
+<div class="card"><h2>7. टॉपर लिस्ट</h2><p class="muted">कक्षा और विषय के अनुसार हर विद्यार्थी का सर्वश्रेष्ठ प्रतिशत दिखेगा।</p><div class="grid"><div><label>कक्षा</label><select id="topClass"><option value="">सभी कक्षाएँ</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div><label>विषय</label><select id="topSubject"><option value="">सभी विषय</option><option>गणित</option><option>विज्ञान</option><option>जीवविज्ञान</option><option>हिंदी</option><option>मैथिली</option><option>सामाजिक विज्ञान</option></select></div></div><button class="primary" id="showToppers">टॉपर दिखाएँ</button><div id="topperReport"></div></div>
+<div class="card"><h2>8. टेस्ट वाइज रिपोर्ट</h2><p class="muted">किसी एक टेस्ट में विद्यार्थियों के अंक और रैंक देखें।</p><label>टेस्ट चुनें</label><select id="testWiseSelect"><option value="">पहले रिजल्ट लोड करें</option></select><button class="primary" id="showTestWise" style="margin-top:10px">टेस्ट रिपोर्ट दिखाएँ</button><div id="testWiseReport"></div></div>
+<div class="card"><h2>9. विद्यार्थी PDF रिपोर्ट</h2><p class="muted">प्रिंट संवाद से Save as PDF चुनकर विद्यार्थी की रिपोर्ट PDF में सुरक्षित कर सकते हैं।</p><label>विद्यार्थी ID / नाम</label><input id="pdfStudentSearch" placeholder="जैसे MSK001 या Ganpati"><button class="primary" id="makeStudentPdf" style="margin-top:10px">PDF रिपोर्ट तैयार करें</button><div id="pdfReportStatus" class="status"></div></div>
+<div class="card"><h2>10. डेटा बैकअप</h2><p class="muted">Firestore के विद्यार्थी, प्रश्न, टेस्ट, रिजल्ट और टॉपिक क्विज़ रिकॉर्ड की JSON बैकअप फाइल डाउनलोड करें। यह केवल export करता है; डेटाबेस में कोई बदलाव नहीं करता। Firebase Authentication पासवर्ड इस बैकअप में शामिल नहीं होते।</p><button class="primary" id="downloadBackup">पूरा डेटा बैकअप डाउनलोड करें</button><div id="backupStatus" class="status"></div></div>
+<div class="card"><h2>11. डेटा Restore</h2><p class="muted">पहले इसी ऐप से बनाई गई JSON बैकअप फाइल चुनें। Restore केवल ऐसे रिकॉर्ड जोड़ेगा जिनकी document ID अभी Firestore में मौजूद नहीं है; मौजूदा रिकॉर्ड को overwrite या delete नहीं करेगा। Authentication पासवर्ड/लॉगिन अकाउंट Restore नहीं होते।</p><label>JSON बैकअप फाइल</label><input id="restoreFile" type="file" accept=".json,application/json"><div class="row"><button class="light" id="previewRestore" type="button">बैकअप जाँचें</button><button class="danger" id="runRestore" type="button" disabled>नए रिकॉर्ड Restore करें</button></div><div id="restoreStatus" class="status">Restore से पहले बैकअप जाँचें।</div></div>
+</div><button class="light" id="logout">Admin लॉगआउट</button></div></section>
+</main><footer>मैथिली शिक्षा केंद्र • Daily Test</footer></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {initializeAuth,indexedDBLocalPersistence,inMemoryPersistence,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,sendEmailVerification,deleteUser,signInWithPhoneNumber,RecaptchaVerifier,onAuthStateChanged,signOut,signInAnonymously} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,getDoc,setDoc,runTransaction,query,where,orderBy,limit,serverTimestamp,doc,updateDoc,deleteDoc,writeBatch,Timestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBmw77mSP3hl23U97_VfSp4GE8hRLKU9TA",
+  authDomain: "daily-test-app-9607f.firebaseapp.com",
+  projectId: "daily-test-app-9607f",
+  storageBucket: "daily-test-app-9607f.firebasestorage.app",
+  messagingSenderId: "978710065860",
+  appId: "1:978710065860:web:e9e65da06ed3cdc56b4f91",
+  measurementId: "G-L3EC2W1Y60"
+};
+const ADMIN_UIDS = ["VwcjxWZoUIdohiW2LX9HLlFQZ9n2"];
+const app=initializeApp(firebaseConfig);
+// Public reCAPTCHA Enterprise site key: fill this after registering the web app in Firebase App Check.
+// Do not put a reCAPTCHA secret key here.
+const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,inMemoryPersistence]}),db=getFirestore(app),$=id=>document.getElementById(id);
+let confirmation=null,recaptcha=null,isAdmin=false,editingQuestionId=null,editingTestId=null,bankCache=[],studentProfile=null;
+const subjects=['गणित','विज्ञान','जीवविज्ञान','हिंदी','मैथिली','सामाजिक विज्ञान'];
+const setStatus=(id,msg,kind='')=>{$(id).textContent=msg;$(id).className='status '+kind;};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['student','leaderboard','admin'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='leaderboard')loadRanks();});
+$('emailMode').onclick=()=>{$('emailBox').classList.remove('hidden');$('phoneBox').classList.add('hidden');};
+$('phoneMode').onclick=()=>{$('phoneBox').classList.remove('hidden');$('emailBox').classList.add('hidden');};
+onAuthStateChanged(auth,async user=>{isAdmin=!!user&&!user.isAnonymous&&ADMIN_UIDS.includes(user.uid);$('adminPanel').classList.toggle('hidden',!isAdmin);setStatus('authStatus',isAdmin?'Admin लॉगिन सफल। विद्यार्थी, प्रश्न बैंक और टेस्ट प्रबंधन उपलब्ध है।':(user&&!user.isAnonymous?'अकाउंट सेशन सक्रिय है।':'Admin लॉगिन नहीं है।'),isAdmin?'success':'');if(isAdmin){loadBank();loadAdminTests();loadStudentProfiles();}if(!user||user.isAnonymous){studentProfile=null;$('studentLogout').classList.add('hidden');$('studentEmailUpdateBox').classList.remove('hidden');}else if(!isAdmin){try{let profile=null,id='';if(user.email&&user.email.endsWith('@students.dailytest-app.com')){id=user.email.split('@')[0].toUpperCase();const snap=await getDoc(doc(db,'students',id));if(snap.exists())profile=snap.data();}if(!profile){const snap=await getDocs(query(collection(db,'students'),where('uid','==',user.uid),limit(1)));if(!snap.empty){profile=snap.docs[0].data();id=snap.docs[0].id;}}if(profile&&profile.active===true&&(!profile.uid||profile.uid===user.uid)){studentProfile={id,...profile,uid:user.uid};$('sName').value=profile.name;$('sClass').value=profile.class;$('sSubject').value=profile.subject||'गणित';$('studentLogout').classList.remove('hidden');$('studentRecoveryEmail').value=profile.loginEmail&&!profile.loginEmail.endsWith('@students.dailytest-app.com')?profile.loginEmail:(profile.recoveryEmail||'');$('studentRecoveryPhone').value=profile.phoneNumber||'';setStatus('studentAuthStatus',`लॉगिन याद रखा गया: ${profile.name} · कक्षा ${profile.class}`,'success');}else{studentProfile=null;}}catch(e){setStatus('studentAuthStatus','सेशन मिला, लेकिन विद्यार्थी प्रोफाइल लोड नहीं हुई: '+e.message,'error');}}});
+
+$('emailLogin').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);}catch(e){setStatus('authStatus','लॉगिन विफल: '+e.message,'error');}};
+$('sendOtp').onclick=async()=>{try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});confirmation=await signInWithPhoneNumber(auth,$('phone').value.trim(),recaptcha);setStatus('authStatus','OTP भेज दिया गया है।');}catch(e){setStatus('authStatus','OTP नहीं भेजा जा सका: '+e.message,'error');}};
+$('verifyOtp').onclick=async()=>{try{if(!confirmation)throw Error('पहले OTP भेजें।');await confirmation.confirm($('otp').value.trim());}catch(e){setStatus('authStatus','OTP सत्यापन विफल: '+e.message,'error');}};
+$('logout').onclick=()=>signOut(auth);
+function clearQuestionForm(){editingQuestionId=null;['question','a','b','c','d','explain'].forEach(id=>$(id).value='');$('correct').value='0';$('active').checked=true;$('saveQuestion').textContent='प्रश्न सेव करें';$('cancelQuestionEdit').classList.add('hidden');}
+$('cancelQuestionEdit').onclick=clearQuestionForm;
+$('saveQuestion').onclick=async()=>{if(!isAdmin)return alert('केवल Admin प्रश्न सेव कर सकता है।');const text=$('question').value.trim(),options=['a','b','c','d'].map(id=>$(id).value.trim());if(!text||options.some(x=>!x))return alert('प्रश्न और चारों विकल्प भरें।');const data={class:$('qClass').value,subject:$('qSubject').value,text,options,correct:Number($('correct').value),explanation:$('explain').value.trim(),active:$('active').checked};try{if(editingQuestionId)await updateDoc(doc(db,'questions',editingQuestionId),{...data,updatedAt:serverTimestamp()});else await addDoc(collection(db,'questions'),{...data,createdAt:serverTimestamp()});alert(editingQuestionId?'प्रश्न संपादित हो गया।':'प्रश्न बैंक में सेव हो गया।');clearQuestionForm();await loadBank();}catch(e){alert('सेव नहीं हुआ: '+e.message);}};
+$('refreshBank').onclick=loadBank;$('qClass').onchange=loadBank;$('qSubject').onchange=loadBank;
+async function loadBank(){if(!isAdmin)return;const box=$('bankList');box.textContent='प्रश्न लोड हो रहे हैं…';try{const snap=await getDocs(query(collection(db,'questions'),where('class','==',$('qClass').value),where('subject','==',$('qSubject').value),limit(200)));bankCache=snap.docs.map(d=>({id:d.id,...d.data()}));if(!bankCache.length){box.textContent='इस कक्षा/विषय में प्रश्न नहीं हैं।';return;}box.innerHTML=bankCache.map(q=>`<div class="qitem"><b>${esc(q.text)}</b><p class="muted">${(q.options||[]).map((o,i)=>`${'ABCD'[i]}. ${esc(o)}`).join(' | ')}</p><p class="muted">सही उत्तर: ${'ABCD'[q.correct]||'—'} · ${q.active?'उपलब्ध':'बंद'}</p><div class="row"><button class="light" data-edit="${q.id}">संपादित करें</button><button class="danger" data-delete="${q.id}">हटाएँ</button></div></div>`).join('');box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const q=bankCache.find(x=>x.id===b.dataset.edit);editingQuestionId=q.id;$('qClass').value=q.class;$('qSubject').value=q.subject;$('question').value=q.text||'';['a','b','c','d'].forEach((id,i)=>$(id).value=q.options?.[i]||'');$('correct').value=String(q.correct??0);$('explain').value=q.explanation||'';$('active').checked=q.active!==false;$('saveQuestion').textContent='बदले हुए प्रश्न सेव करें';$('cancelQuestionEdit').classList.remove('hidden');$('question').scrollIntoView({behavior:'smooth'});});box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('क्या इस प्रश्न को स्थायी रूप से हटाएँ? पहले से प्रकाशित टेस्ट की कॉपी सुरक्षित रहेगी।'))return;try{await deleteDoc(doc(db,'questions',b.dataset.delete));await loadBank();}catch(e){alert('हटाया नहीं जा सका: '+e.message);}});}catch(e){box.textContent='प्रश्न लोड नहीं हुए: '+e.message;}}
+$('loadBankForTest').onclick=async()=>{if(!isAdmin)return;const box=$('testQuestionChoices');box.textContent='प्रश्न सूची लोड हो रही है…';try{const snap=await getDocs(query(collection(db,'questions'),where('class','==',$('testClass').value),where('subject','==',$('testSubject').value),where('active','==',true),limit(200)));const qs=snap.docs.map(d=>({id:d.id,...d.data()}));if(!qs.length){box.textContent='कोई सक्रिय प्रश्न उपलब्ध नहीं।';return;}box.innerHTML=`<p class="muted">${qs.length} प्रश्न उपलब्ध। टेस्ट में शामिल करने के लिए चुनें:</p>`+qs.map(q=>`<label class="checkline qitem"><input type="checkbox" class="choose-q" value="${q.id}"><span><b>${esc(q.text)}</b><br><small>${(q.options||[]).map((v,i)=>`${'ABCD'[i]}. ${esc(v)}`).join(' | ')}</small></span></label>`).join('');}catch(e){box.textContent='प्रश्न नहीं आए: '+e.message;}};
+$('createTest').onclick=async()=>{if(!isAdmin)return;const title=$('testTitle').value.trim(),date=$('testDate').value,ids=[...document.querySelectorAll('.choose-q:checked')].map(x=>x.value);if(!title||!date||!ids.length)return setStatus('testCreateStatus','टेस्ट का नाम, तारीख और कम-से-कम एक प्रश्न चुनें।','error');try{const snap=await getDocs(query(collection(db,'questions'),where('class','==',$('testClass').value),where('subject','==',$('testSubject').value),where('active','==',true),limit(200)));const chosen=snap.docs.filter(d=>ids.includes(d.id)).map(d=>{const q=d.data();return {text:q.text,options:q.options,correct:q.correct,explanation:q.explanation||''};});if(chosen.length!==ids.length)throw Error('कुछ प्रश्न अब उपलब्ध नहीं हैं। सूची फिर से लोड करें।');const testData={title,date,chapter:$('testChapter').value.trim(),durationMinutes:Math.min(180,Math.max(1,Number($('testDuration').value)||30)),class:$('testClass').value,subject:$('testSubject').value,mode:$('testMode').value,questions:chosen,active:true,updatedAt:serverTimestamp()};if(editingTestId){await updateDoc(doc(db,'tests',editingTestId),testData);editingTestId=null;$('createTest').textContent='चुने हुए प्रश्नों से टेस्ट प्रकाशित करें';$('cancelTestEdit').classList.add('hidden');setStatus('testCreateStatus',`टेस्ट अपडेट होकर प्रकाशित हो गया। कुल प्रश्न: ${chosen.length}`,'success');}else{await addDoc(collection(db,'tests'),{...testData,createdAt:serverTimestamp()});setStatus('testCreateStatus',`टेस्ट प्रकाशित हो गया। कुल प्रश्न: ${chosen.length}`,'success');}$('testTitle').value='';$('testQuestionChoices').innerHTML='';await loadAdminTests();}catch(e){setStatus('testCreateStatus','टेस्ट नहीं बना: '+e.message,'error');}};
+$('refreshAdminTests').onclick=loadAdminTests;
+async function loadAdminTests(){if(!isAdmin)return;const box=$('adminTests');box.textContent='टेस्ट लोड हो रहे हैं…';try{const snap=await getDocs(query(collection(db,'tests'),limit(200)));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));if(!rows.length){box.textContent='अभी कोई टेस्ट प्रकाशित नहीं है।';return;}box.innerHTML=rows.map(t=>`<div class="qitem"><b>${esc(t.title)}</b><p class="muted">तारीख: ${esc(t.date)} · कक्षा ${esc(t.class)} · ${esc(t.subject)} · ${t.questions?.length||0} प्रश्न · ${t.mode==='exam'?'परीक्षा':'अभ्यास'} · ${t.active?'प्रकाशित':'बंद'}</p><div class="row"><button class="light" data-edit-test="${t.id}">टेस्ट संपादित करें</button><button class="light" data-toggle="${t.id}" data-active="${t.active?'1':'0'}">${t.active?'टेस्ट बंद करें':'फिर प्रकाशित करें'}</button></div></div>`).join('');box.querySelectorAll('[data-edit-test]').forEach(b=>b.onclick=()=>{const t=rows.find(x=>x.id===b.dataset.editTest);editingTestId=t.id;$('testTitle').value=t.title||'';$('testDate').value=t.date||'';$('testClass').value=String(t.class);$('testSubject').value=t.subject;$('testMode').value=t.mode||'practice';$('testChapter').value=t.chapter||'';$('testDuration').value=t.durationMinutes||30;loadBankForTestForEdit(t);$('createTest').textContent='टेस्ट अपडेट करें और प्रकाशित करें';$('cancelTestEdit').classList.remove('hidden');$('testTitle').scrollIntoView({behavior:'smooth'});});box.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,'tests',b.dataset.toggle),{active:b.dataset.active!=='1',updatedAt:serverTimestamp()});await loadAdminTests();}catch(e){alert('बदलाव नहीं हुआ: '+e.message);}});}catch(e){box.textContent='टेस्ट लोड नहीं हुए: '+e.message;}}
+async function loadBankForTestForEdit(t){const box=$('testQuestionChoices');box.textContent='प्रश्न लोड हो रहे हैं…';try{const snap=await getDocs(query(collection(db,'questions'),where('class','==',$('testClass').value),where('subject','==',$('testSubject').value),where('active','==',true),limit(200)));const qs=snap.docs.map(d=>({id:d.id,...d.data()}));box.innerHTML=`<p class="notice">संपादन में चुने गए प्रश्न टेस्ट की मौजूदा प्रश्न-सूची को बदल देंगे।</p>`+qs.map(q=>`<label class="checkline qitem"><input type="checkbox" class="choose-q" value="${q.id}" ${t.questions?.some(old=>old.text===q.text)?'checked':''}><span><b>${esc(q.text)}</b><br><small>${(q.options||[]).map((v,i)=>`${'ABCD'[i]}. ${esc(v)}`).join(' | ')}</small></span></label>`).join('');}catch(e){box.textContent='प्रश्न नहीं आए: '+e.message;}}
+$('cancelTestEdit').onclick=()=>{editingTestId=null;$('testTitle').value='';$('testQuestionChoices').innerHTML='';$('createTest').textContent='चुने हुए प्रश्नों से टेस्ट प्रकाशित करें';$('cancelTestEdit').classList.add('hidden');setStatus('testCreateStatus','संपादन रद्द किया गया।');};
+function studentEmailFromId(id){return id.trim().toLowerCase()+'@students.dailytest-app.com';}
+$('studentRegister').onclick=async()=>{
+ const name=$('regName').value.trim(),id=$('regId').value.trim().toUpperCase(),typedEmail=$('regEmail').value.trim().toLowerCase(),email=typedEmail||studentEmailFromId(id),cls=$('regClass').value,pw=$('regPassword').value,pw2=$('regPassword2').value;
+ if(!name||!/^[A-Z0-9_-]{3,24}$/.test(id))return setStatus('registerStatus','नाम और 3-24 अक्षर की सही ID भरें।','error');
+ if(typedEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail))return setStatus('registerStatus','सही ईमेल लिखें या ईमेल का बॉक्स खाली छोड़ें।','error');
+ if(pw.length<6||pw!==pw2)return setStatus('registerStatus','दोनों पासवर्ड समान हों और कम से कम 6 अक्षर के हों।','error');
+ let created=null;
+ try{
+  const ref=doc(db,'students',id),existing=await getDoc(ref);
+  if(existing.exists())throw Error('यह Student ID पहले से मौजूद है। दूसरी ID चुनें।');
+  const cred=await createUserWithEmailAndPassword(auth,email,pw);created=cred.user;
+  const profile={studentId:id,name,class:cls,section:'',loginEmail:email,uid:cred.user.uid,subject:'गणित',active:true,createdAt:serverTimestamp(),registrationSource:'self',emailIsPersonal:!!typedEmail};
+  await setDoc(ref,profile);
+  if(typedEmail)await sendEmailVerification(cred.user).catch(()=>{});
+  studentProfile={id,...profile,uid:cred.user.uid};
+  try{localStorage.setItem('msk_login_email_'+id,email);}catch(_e){}
+  $('studentIdLogin').value=id;$('studentLoginEmail').value='';$('studentPasswordLogin').value='';
+  $('sName').value=name;$('sClass').value=cls;$('sSubject').value='गणित';$('studentLogout').classList.remove('hidden');
+  setStatus('studentAuthStatus',`रजिस्ट्रेशन सफल: ${name} · कक्षा ${cls}`,'success');
+  setStatus('registerStatus',typedEmail?'अकाउंट बन गया। Gmail सत्यापन लिंक भेजा गया है। आगे Student ID और पासवर्ड से लॉगिन करें।':'अकाउंट बन गया। Gmail नहीं दिया गया है; ऐप ने आंतरिक लॉगिन ID अपने-आप बनाई है। आगे केवल Student ID और पासवर्ड से लॉगिन करें।','success');
+  $('regName').value='';$('regId').value='';$('regEmail').value='';$('regPassword').value='';$('regPassword2').value='';
+ }catch(e){
+  if(created){await deleteUser(created).catch(()=>{});}
+  await signOut(auth).catch(()=>{});studentProfile=null;
+  setStatus('registerStatus','रजिस्ट्रेशन पूरा नहीं हुआ: '+e.message,'error');
+ }
+};
+$('studentForgotPassword').onclick=async()=>{const email=$('studentLoginEmail').value.trim().toLowerCase()||$('studentRecoveryEmail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setStatus('studentAuthStatus','पासवर्ड रीसेट के लिए ऊपर वास्तविक ईमेल लिखें या नीचे ईमेल जोड़ें वाले बॉक्स में ईमेल भरें।','error');try{await sendPasswordResetEmail(auth,email);setStatus('studentAuthStatus','पासवर्ड रीसेट लिंक इस ईमेल पर भेज दिया गया है। Inbox और Spam/Junk जाँचें।','success');}catch(e){setStatus('studentAuthStatus','रीसेट लिंक नहीं भेजा जा सका: '+e.message,'error');}};
+$('studentLogin').onclick=async()=>{
+ const id=$('studentIdLogin').value.trim().toUpperCase(),pw=$('studentPasswordLogin').value;
+ const typedEmail=$('studentLoginEmail').value.trim().toLowerCase();
+ if(!/^[A-Z0-9_-]{3,24}$/.test(id)||!pw)return setStatus('studentAuthStatus','विद्यार्थी ID और पासवर्ड भरें।','error');
+ if(typedEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail))return setStatus('studentAuthStatus','सही ईमेल लिखें।','error');
+ let savedEmail='';try{savedEmail=localStorage.getItem('msk_login_email_'+id)||'';}catch(_e){}
+ const authEmail=typedEmail||savedEmail||studentEmailFromId(id);
+ try{
+
+  const cred=await signInWithEmailAndPassword(auth,authEmail,pw);
+  const snap=await getDoc(doc(db,'students',id));
+  if(!snap.exists())throw Error('लॉगिन हुआ, लेकिन विद्यार्थी प्रोफाइल नहीं मिली। Admin से संपर्क करें।');
+  const profile=snap.data();
+  if(profile.active!==true)throw Error('यह विद्यार्थी अकाउंट सक्रिय नहीं है। Admin से संपर्क करें।');
+  if(profile.uid&&profile.uid!==cred.user.uid)throw Error('इस ID का अकाउंट मेल नहीं खाता। Admin से संपर्क करें।');
+  if(profile.loginEmail!==cred.user.email){await updateDoc(doc(db,'students',id),{loginEmail:cred.user.email,updatedContactAt:serverTimestamp()});profile.loginEmail=cred.user.email;}
+  try{localStorage.setItem('msk_login_email_'+id,cred.user.email);}catch(_e){}
+  $('studentLoginEmail').value='';
+  studentProfile={id,...profile,uid:cred.user.uid};
+  $('sName').value=profile.name;$('sClass').value=profile.class;$('sSubject').value=profile.subject||'गणित';
+  $('studentRecoveryEmail').value=cred.user.email&&!cred.user.email.endsWith('@students.dailytest-app.com')?cred.user.email:(profile.recoveryEmail||'');
+  $('studentRecoveryPhone').value=profile.phoneNumber||'';$('studentLogout').classList.remove('hidden');
+  setStatus('studentAuthStatus',`लॉगिन सफल: ${profile.name} · कक्षा ${profile.class}`,'success');
+ }catch(e){await signOut(auth).catch(()=>{});studentProfile=null;setStatus('studentAuthStatus','लॉगिन विफल: '+e.message,'error');}
+};
+$('saveStudentEmail').onclick=async()=>{const email=$('studentRecoveryEmail').value.trim().toLowerCase(),phone=$('studentRecoveryPhone').value.trim().replace(/[\s()-]/g,'');if(!studentProfile||!auth.currentUser)return setStatus('studentEmailStatus','पहले Student ID से लॉगिन करें।','error');if(!email&&!phone)return setStatus('studentEmailStatus','ईमेल या मोबाइल में से कम-से-कम एक भरें।','error');if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setStatus('studentEmailStatus','सही ईमेल पता लिखें।','error');if(phone&&!/^(?:\+91)?[6-9]\d{9}$/.test(phone))return setStatus('studentEmailStatus','भारत का सही 10 अंकों का मोबाइल नंबर लिखें।','error');try{const updates={updatedContactAt:serverTimestamp()};if(email){updates.recoveryEmail=email;studentProfile.recoveryEmail=email;}if(phone){updates.phoneNumber=phone;studentProfile.phoneNumber=phone;}await updateDoc(doc(db,'students',studentProfile.id),updates);setStatus('studentEmailStatus','ईमेल और मोबाइल संपर्क विवरण के रूप में सेव हो गए। Student ID और मौजूदा पासवर्ड से लॉगिन पहले जैसा रहेगा। ध्यान दें: यह संपर्क ईमेल Firebase Login Email नहीं बदलता और इस पर अपने-आप पासवर्ड रीसेट लिंक नहीं जाएगा।','success');}catch(e){setStatus('studentEmailStatus','सेव नहीं हुआ: '+e.message,'error');}};
+$('studentLogout').onclick=async()=>{studentProfile=null;await signOut(auth);$('sName').value='';$('sClass').value='—';$('studentLogout').classList.add('hidden');setStatus('studentAuthStatus','लॉगआउट हो गया।');};
+$('addStudentProfile').onclick=async()=>{if(!isAdmin)return;const id=$('newStudentId').value.trim().toUpperCase(),name=$('newStudentName').value.trim(),cls=$('newStudentClass').value,section=$('newStudentSection').value.trim();if(!/^[A-Z0-9_-]{3,24}$/.test(id)||!name)return setStatus('studentAdminStatus','सही विद्यार्थी ID और नाम भरें।','error');const loginEmail=studentEmailFromId(id);try{const ref=doc(db,'students',id),old=await getDoc(ref);if(old.exists())throw Error('यह विद्यार्थी ID पहले से मौजूद है।');await setDoc(ref,{studentId:id,name,class:cls,section,loginEmail,subject:'गणित',active:true,createdAt:serverTimestamp()});setStatus('studentAdminStatus',`प्रोफाइल सेव हुई। Firebase Authentication में ${loginEmail} अकाउंट पहले से बनाना जरूरी है।`,'success');$('newStudentId').value='';$('newStudentName').value='';$('newStudentSection').value='';await loadStudentProfiles();}catch(e){setStatus('studentAdminStatus','प्रोफाइल सेव नहीं हुई: '+e.message,'error');}};
+$('refreshStudents').onclick=loadStudentProfiles;
+async function loadStudentProfiles(){if(!isAdmin)return;const box=$('studentAdminList');box.textContent='विद्यार्थी सूची लोड हो रही है…';try{const snap=await getDocs(query(collection(db,'students'),limit(500)));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));box.innerHTML=rows.length?`<table><thead><tr><th>ID</th><th>नाम</th><th>कक्षा</th><th>स्थिति</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.studentId)}</td><td>${esc(x.name)}</td><td>${esc(x.class)} ${esc(x.section||'')}</td><td>${x.active?'सक्रिय':'बंद'}</td><td><button class="light" data-student-toggle="${esc(x.id)}" data-active="${x.active?'1':'0'}">${x.active?'बंद करें':'सक्रिय करें'}</button></td></tr>`).join('')}</tbody></table>`:'अभी कोई विद्यार्थी पंजीकृत नहीं है।';box.querySelectorAll('[data-student-toggle]').forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,'students',b.dataset.studentToggle),{active:b.dataset.active!=='1'});await loadStudentProfiles();}catch(e){alert('स्थिति नहीं बदली: '+e.message);}});}catch(e){box.textContent='सूची नहीं खुली: '+e.message;}}
+
+
+$('refreshMyProgress').onclick=loadMyProgress;
+async function loadMyProgress(){
+ if(!studentProfile||!auth.currentUser||auth.currentUser.uid!==studentProfile.uid){$('myProgressStatus').textContent='पहले विद्यार्थी लॉगिन करें।';return;}
+ const box=$('myProgressStatus');box.textContent='आपकी प्रगति लोड हो रही है…';
+ try{
+  const snap=await getDocs(query(collection(db,'attempts'),where('studentUid','==',auth.currentUser.uid),orderBy('createdAt','desc'),limit(300)));
+  const rows=snap.docs.map(d=>d.data()).sort((a,b)=>dateMillis(b.createdAt)-dateMillis(a.createdAt));
+  $('dashTests').textContent=rows.length;
+  $('dashAverage').textContent=rows.length?Math.round(rows.reduce((s,r)=>s+(Number(r.percent)||0),0)/rows.length)+'%':'—';
+  $('dashBest').textContent=rows.length?Math.max(...rows.map(r=>Number(r.percent)||0))+'%':'—';
+  $('dashRecent').textContent=rows.length?(rows[0].testTitle||'टेस्ट'):'—';
+  $('welcomeLine').textContent=studentProfile.name+' · कक्षा '+studentProfile.class+' · आपकी मेहनत, आपकी प्रगति!';
+  box.textContent=rows.length?'आपके '+rows.length+' टेस्ट प्रयास अपडेट हो गए।':'अभी कोई टेस्ट प्रयास नहीं मिला। पहला टेस्ट देकर शुरुआत करें।';
+  const trend=[...rows].reverse().slice(-8);
+  $('progressChart').innerHTML='<b style="font-size:16px">आपकी टेस्ट प्रगति</b>'+ (trend.length?'<div style="display:flex;align-items:stretch;gap:7px;height:124px;margin-top:12px;padding:0 2px">'+trend.map((r,i)=>'<div title="'+esc(r.testTitle||'टेस्ट')+' · '+(Number(r.percent)||0)+'%" style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px"><small style="font-size:10px;font-weight:800;color:#102B50">'+Math.round(Number(r.percent)||0)+'%</small><div style="width:100%;height:'+Math.max(5,Math.min(100,Number(r.percent)||0))+'%;min-height:5px;background:linear-gradient(180deg,#E8BE55,#246BCE);border-radius:7px 7px 2px 2px"></div><small style="font-size:10px;color:#64748B">'+(i+1)+'</small></div>').join('')+'</div>'+'<div class="muted">अंतिम '+trend.length+' टेस्ट · हर पट्टी एक टेस्ट का प्रतिशत दिखाती है।</div>':'<div class="muted">टेस्ट देने के बाद आपका प्रोग्रेस चार्ट दिखेगा।</div>');
+  const saved=JSON.parse(localStorage.getItem('msk_wrong_'+studentProfile.id)||'[]');
+  $('mistakeReview').innerHTML='<b style="font-size:16px">गलत प्रश्नों का अभ्यास</b>'+(saved.length?'<div class="muted">'+saved.length+' प्रश्न अभ्यास के लिए सेव हैं।</div>'+saved.slice(-10).reverse().map((q,i)=>'<div class="review-wrong"><b>'+esc(q.text)+'</b><p>सही उत्तर: '+esc(q.answer)+'</p><p>'+esc(q.explanation||'व्याख्या उपलब्ध नहीं है।')+'</p></div>').join(''):'<div class="muted">अभी कोई गलत प्रश्न सेव नहीं है।</div>');
+ }catch(e){box.textContent='प्रगति लोड नहीं हुई: '+e.message;}
+}
+
+$('loadTests').onclick=loadStudentTests;$('studentChapterFilter').addEventListener('input',()=>{if(studentProfile)loadStudentTests();});
+async function loadStudentTests(){if(!studentProfile||!auth.currentUser||auth.currentUser.uid!==studentProfile.uid)return alert('पहले अपनी विद्यार्थी ID से लॉगिन करें।');const name=studentProfile.name;const box=$('testList');box.textContent='टेस्ट लोड हो रहे हैं…';try{// विद्यार्थी का स्थायी ईमेल लॉगिन बनाए रखें; यहाँ Anonymous sign-in नहीं करना है।
+const snap=await getDocs(query(collection(db,'tests'),where('active','==',true),limit(100)));const chapterTerm=($('studentChapterFilter')?.value||'').trim().toLowerCase();const tests=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.class===studentProfile.class&&t.subject===$('sSubject').value&&(!chapterTerm||String(t.chapter||'').toLowerCase().includes(chapterTerm))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(!tests.length){box.textContent='इस कक्षा और विषय के लिए अभी कोई नया प्रकाशित टेस्ट नहीं है।';return;}box.innerHTML=tests.map(t=>`<div class="qitem"><b>${esc(t.title)}</b><p class="muted">${esc(t.date)} · ${esc(t.chapter||'सामान्य टेस्ट')} · ${t.questions?.length||0} प्रश्न · ${Number(t.durationMinutes)||30} मिनट · ${t.mode==='exam'?'परीक्षा टेस्ट':'अभ्यास टेस्ट'}</p><button class="primary" data-take="${t.id}">टेस्ट दें</button></div>`).join('');box.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{const t=tests.find(x=>x.id===b.dataset.take);runQuiz(name,t);});}catch(e){box.textContent='टेस्ट लोड नहीं हुए: '+e.message;}}
+
+function printCertificate(name,test,score,total,percent){
+ const w=window.open('','_blank');if(!w){alert('प्रमाणपत्र खोलने के लिए पॉप-अप अनुमति दें।');return;}
+ const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ w.document.write(`<!doctype html><html lang="hi"><meta charset="utf-8"><title>MSK उपलब्धि प्रमाणपत्र</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;background:#f5f7fb;color:#142b4d;margin:0}.sheet{height:180mm;border:9px double #c9a43b;padding:18mm;text-align:center;background:white;box-sizing:border-box}.brand{font-size:18px;font-weight:800;color:#174b91}.title{font-size:42px;color:#173f78;margin:20px}.name{font-size:34px;font-weight:bold;border-bottom:2px solid #c9a43b;display:inline-block;padding:8px 40px}.desc{font-size:19px;line-height:1.8}.score{font-size:24px;font-weight:bold;color:#174b91}.foot{display:flex;justify-content:space-between;margin-top:32px;font-weight:bold}</style><div class="sheet"><div class="brand">मैथिली शिक्षा केंद्र</div><div class="title">उपलब्धि प्रमाणपत्र</div><div class="desc">यह प्रमाणित किया जाता है कि</div><div class="name">${safe(name)}</div><div class="desc">ने <b>${safe(test.title)}</b> सफलतापूर्वक पूरा किया है।</div><div class="score">प्राप्तांक: ${score}/${total} · प्रतिशत: ${percent}%</div><div class="desc">सीखते रहें | बढ़ते रहें | सफल बनें</div><div class="foot"><span>मैथिली शिक्षा केंद्र</span><span>दिनांक: ${new Date().toLocaleDateString('hi-IN')}</span></div></div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></html>`);
+ w.document.close();
+}
+function runQuiz(name,test){
+ const qs=test.questions||[];if(!qs.length)return alert('इस टेस्ट में प्रश्न नहीं हैं।');
+ let n=0,answers=Array(qs.length).fill(null),finished=false;
+ const box=$('quiz');box.classList.remove('hidden');$('score').classList.add('hidden');
+ // टेस्ट शुरू होते ही प्रश्न बॉक्स को स्क्रीन पर लाएँ ताकि विद्यार्थी को नीचे ढूँढ़ना न पड़े।
+ requestAnimationFrame(()=>box.scrollIntoView({behavior:'smooth',block:'start'}));
+ const minutes=Math.max(1,Number(test.durationMinutes)||30);
+ const totalSeconds=minutes*60;
+ let deadline=Date.now()+totalSeconds*1000,tick=null,remaining=totalSeconds,lastShown=-1;
+ function timeText(){return String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');}
+ function updateClock(){
+  remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  if(remaining!==lastShown){lastShown=remaining;const clock=$('quizClock');if(clock)clock.textContent=timeText();}
+  if(remaining<=0&&!finished){if(tick)clearInterval(tick);submit(true);}
+ }
+ function draw(){
+  if(finished)return;const q=qs[n];
+  box.innerHTML=`<div class="pill">${esc(test.title)}${test.chapter?' · '+esc(test.chapter):''} · प्रश्न ${n+1}/${qs.length}</div><div class="timerbar"><span>⏱️ शेष समय</span><strong id="quizClock">${timeText()}</strong></div><div class="qitem"><h3>${esc(q.text)}</h3>${q.options.map((v,i)=>`<label class="option"><input type="radio" name="ans" value="${i}" ${answers[n]===i?'checked':''}><span><b>${'ABCD'[i]}.</b> ${esc(v)}</span></label>`).join('')}</div><div class="row"><button class="light" id="prev" ${n===0?'disabled':''}>पिछला</button><button class="primary" id="next">${n===qs.length-1?'टेस्ट जमा करें':'अगला प्रश्न'}</button></div><p class="muted">उत्तर चुने बिना भी आगे बढ़ सकते हैं। समय पूरा होने पर टेस्ट अपने-आप जमा होगा।</p>`;
+  box.querySelectorAll('[name=ans]').forEach(x=>x.onchange=()=>answers[n]=Number(x.value));
+  $('prev').onclick=()=>{n--;draw();};$('next').onclick=()=>{if(n<qs.length-1){n++;draw();}else if(confirm('क्या आप टेस्ट जमा करना चाहते हैं?'))submit(false);};
+ }
+ async function submit(auto){
+  if(finished)return;finished=true;if(tick)clearInterval(tick);
+  const score=qs.reduce((s,q,i)=>s+(answers[i]===q.correct?1:0),0),percent=Math.round(score/qs.length*100);
+  try{
+   const uid=auth.currentUser?.uid;if(!uid)throw Error('विद्यार्थी सेशन उपलब्ध नहीं है।');
+   const attemptData={testId:test.id,testTitle:test.title,studentName:name,studentId:studentProfile.id,class:test.class,subject:test.subject,score,total:qs.length,percent,mode:test.mode||'practice',studentUid:uid,createdAt:serverTimestamp()};
+   if(test.mode==='exam'){
+    const attemptRef=doc(db,'attempts',`${test.id}_${uid}`);
+    const prior=await getDocs(query(collection(db,'attempts'),where('testId','==',test.id),where('studentUid','==',uid),limit(1)));
+    if(!prior.empty)throw Error('इस परीक्षा का आपका पहला प्रयास पहले ही जमा हो चुका है।');
+    await (await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js')).setDoc(attemptRef,attemptData);
+   }else{await addDoc(collection(db,'attempts'),attemptData);}
+   const wrongNow=qs.map((q,i)=>({text:q.text,answer:(q.options||[])[q.correct]||'',explanation:q.explanation||'',testTitle:test.title})).filter((q,i)=>answers[i]!==qs[i].correct);
+   const wrongKey='msk_wrong_'+studentProfile.id;
+   const priorWrong=JSON.parse(localStorage.getItem(wrongKey)||'[]');
+   const merged=[...priorWrong,...wrongNow].slice(-100);
+   localStorage.setItem(wrongKey,JSON.stringify(merged));
+   box.classList.add('hidden');const out=$('score');out.classList.remove('hidden');
+   out.innerHTML=`<h2>🎉 आपका रिजल्ट</h2><div class="grid"><div class="stat">प्राप्त अंक<b>${score}/${qs.length}</b></div><div class="stat">प्रतिशत<b>${percent}%</b></div></div><p class="notice">${auto?'समय पूरा होने पर टेस्ट अपने-आप जमा हुआ।':(test.mode==='exam'?'आपकी परीक्षा का पहला प्रयास सेव हो गया।':'आपका अभ्यास प्रयास सेव हो गया।')}</p><h3>उत्तर समीक्षा</h3><p class="muted">गलत और छोड़े गए प्रश्नों को पहले देखें, फिर सही उत्तर और व्याख्या पढ़ें।</p>${qs.map((q,i)=>{const ok=answers[i]===q.correct;return `<div class="${ok?'review-correct':'review-wrong'}"><b>${i+1}. ${esc(q.text)}</b><p>${ok?'✓ सही उत्तर':'✕ '+(answers[i]===null?'उत्तर नहीं दिया':'आपका उत्तर: '+esc(q.options[answers[i]]))}</p><p><b>सही उत्तर: ${'ABCD'[q.correct]}. ${esc(q.options[q.correct])}</b></p><p>${esc(q.explanation||'इस प्रश्न की व्याख्या उपलब्ध नहीं है।')}</p></div>`;}).join('')}<button class="primary" id="progressAfterTest">मेरी प्रगति अपडेट करें</button> <button class="gold" id="makeCertificate">उपलब्धि प्रमाणपत्र</button>`;
+   $('progressAfterTest').onclick=loadMyProgress;$('makeCertificate').onclick=()=>printCertificate(name,test,score,qs.length,percent);loadMyProgress();
+  }catch(e){finished=false;alert('रिजल्ट सेव नहीं हुआ: '+e.message);}
+ }
+ draw();
+ updateClock();
+ tick=setInterval(updateClock,200);
+}
+$('refreshRanks').onclick=loadRanks;
+async function loadRanks(){
+ const box=$('ranks');box.textContent='रैंकिंग लोड हो रही है…';
+ try{
+  const [as,legacy]=await Promise.all([
+   getDocs(query(collection(db,'attempts'),limit(1000))),
+   getDocs(query(collection(db,'results'),limit(1000)))
+  ]);
+  const best=new Map(),hiddenAttempts=[],collapsedAttempts=[];
+  as.docs.forEach(d=>{
+   const r=d.data();
+   if(r.hideFromRanking){hiddenAttempts.push({id:d.id,r});return;}
+   const key=[r.testId,r.studentUid||r.studentName,r.class,r.subject].join('|');
+   const prev=best.get(key);
+   if(!prev){best.set(key,{...r,testTitle:r.testTitle||'टेस्ट',_docId:d.id});return;}
+   collapsedAttempts.push({id:d.id,r,kept:prev._docId});
+   if(r.mode!=='exam'&&(Number(r.percent)>Number(prev.percent)||(Number(r.percent)===Number(prev.percent)&&Number(r.score)>Number(prev.score)))){
+    best.set(key,{...r,testTitle:r.testTitle||'टेस्ट',_docId:d.id});
+   }
+  });
+  const rows=[...best.values()].map(r=>({...r,legacy:false}));
+  const hiddenLegacy=[],duplicateLegacy=[];
+  legacy.docs.forEach(d=>{
+   const r=d.data();
+   if(r.hideFromRanking){hiddenLegacy.push({id:d.id,r});return;}
+   const identity=String(r.studentName||'').trim().toLowerCase()+'|'+r.class+'|'+r.subject;
+   const duplicate=rows.some(x=>(String(x.studentName||'').trim().toLowerCase()+'|'+x.class+'|'+x.subject)===identity&&Number(x.score)===Number(r.score)&&Number(x.total)===Number(r.total));
+   if(duplicate){duplicateLegacy.push({id:d.id,r});return;}
+   rows.push({...r,testTitle:r.testTitle||'पुराना टेस्ट',legacy:true,_docId:d.id});
+  });
+  const selectedClass=$('publicRankClass')?.value||'';
+  const selectedSubject=$('publicRankSubject')?.value||'';
+  const filteredRows=rows.filter(r=>(!selectedClass||String(r.class)===selectedClass)&&(!selectedSubject||String(r.subject)===selectedSubject));
+  rows.length=0;rows.push(...filteredRows);
+  rows.sort((a,b)=>Number(b.percent||0)-Number(a.percent||0)||Number(b.score||0)-Number(a.score||0));
+  if(!rows.length){box.textContent='अभी कोई परिणाम उपलब्ध नहीं है।';return;}
+  let diagnostic='';
+  if(isAdmin){
+   const skipped=hiddenAttempts.length+hiddenLegacy.length+collapsedAttempts.length+duplicateLegacy.length;
+   diagnostic=`<div class="notice" style="margin-top:12px"><b>Admin जाँच:</b> Attempts रिकॉर्ड: ${as.size}, Results रिकॉर्ड: ${legacy.size}, छिपाए गए: ${hiddenAttempts.length+hiddenLegacy.length}, एक ही टेस्ट के अतिरिक्त प्रयास: ${collapsedAttempts.length}, पुराने डुप्लिकेट: ${duplicateLegacy.length}, रैंकिंग में दिखाई गई एंट्री: ${rows.length}.`;
+   if(skipped){
+    diagnostic+=`<details style="margin-top:8px"><summary>रैंकिंग में न गिने गए रिकॉर्ड देखें</summary>`;
+    if(hiddenAttempts.length+hiddenLegacy.length)diagnostic+=`<p><b>छिपाए गए रिकॉर्ड:</b> ${[...hiddenAttempts,...hiddenLegacy].map(x=>esc(x.r.studentName||x.r.studentId||x.id)).join(', ')}</p>`;
+    if(collapsedAttempts.length)diagnostic+=`<p><b>उसी टेस्ट के अतिरिक्त प्रयास:</b> ${collapsedAttempts.map(x=>esc(x.r.studentName||x.r.studentId||x.id)).join(', ')}</p>`;
+    if(duplicateLegacy.length)diagnostic+=`<p><b>पुराने डुप्लिकेट रिकॉर्ड:</b> ${duplicateLegacy.map(x=>esc(x.r.studentName||x.r.studentId||x.id)).join(', ')}</p>`;
+    diagnostic+='</details>';
+   }
+   diagnostic+='</div>';
+  }
+  box.innerHTML=`<table><thead><tr><th>रैंक</th><th>नाम/उपनाम</th><th>टेस्ट</th><th>कक्षा/विषय</th><th>सर्वश्रेष्ठ अंक</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.studentName)}</td><td>${esc(r.testTitle)}</td><td>${esc(r.class)} / ${esc(r.subject)}</td><td>${r.score}/${r.total} (${r.percent}%)</td></tr>`).join('')}</tbody></table>${diagnostic}`;
+ }catch(e){box.textContent='रैंकिंग लोड नहीं हुई: '+e.message;}
+}
+
+let adminResultCache=[];
+$('loadAdminResults').onclick=loadAdminResults;
+$('clearResultFilters').onclick=()=>{$('resultSearch').value='';$('resultClass').value='';$('resultSubject').value='';renderAdminResults();};
+$('resultSearch').addEventListener('input',renderAdminResults);
+$('resultClass').onchange=renderAdminResults;
+$('resultSubject').onchange=renderAdminResults;
+function resultDate(v){try{if(v&&typeof v.toDate==='function')return v.toDate().toLocaleString('hi-IN');if(v&&v.seconds)return new Date(v.seconds*1000).toLocaleString('hi-IN');if(typeof v==='string')return v;return '—';}catch(_){return '—';}}
+async function loadAdminResults(){
+ if(!isAdmin){setStatus('adminResultSummary','केवल Admin रिजल्ट देख सकता है।','error');return;}
+ const box=$('adminResultList');box.textContent='सभी रिजल्ट लोड हो रहे हैं…';setStatus('adminResultSummary','Firestore से रिकॉर्ड पढ़े जा रहे हैं…');
+ try{
+  const [attemptSnap,legacySnap,topicQuizSnap]=await Promise.all([
+   getDocs(query(collection(db,'attempts'),limit(2000))),
+   getDocs(query(collection(db,'results'),limit(2000))),
+   getDocs(query(collection(db,'topicQuizAttempts'),limit(2000)))
+  ]);
+  const rows=[];
+  attemptSnap.docs.forEach(d=>{const r=d.data();rows.push({id:d.id,collection:'attempts',hideFromRanking:!!r.hideFromRanking,studentId:r.studentId||'',studentName:r.studentName||'',class:r.class||'',subject:r.subject||'',testTitle:r.testTitle||'टेस्ट',testId:r.testId||'',score:r.score??0,total:r.total??0,percent:r.percent??0,mode:r.mode||'practice',createdAt:r.createdAt,source:'नया रिकॉर्ड'});});
+  legacySnap.docs.forEach(d=>{const r=d.data();rows.push({id:d.id,collection:'results',hideFromRanking:!!r.hideFromRanking,studentId:r.studentId||'',studentName:r.studentName||'',class:r.class||'',subject:r.subject||'',testTitle:r.testTitle||'पुराना टेस्ट',testId:r.testId||'',score:r.score??0,total:r.total??0,percent:r.percent??0,mode:'legacy',createdAt:r.createdAt,source:'पुराना रिकॉर्ड'});});
+  topicQuizSnap.docs.forEach(d=>{const r=d.data();rows.push({id:d.id,collection:'topicQuizAttempts',hideFromRanking:!!r.hideFromRanking,studentId:r.studentId||'',studentName:r.studentName||'',class:r.class||'',subject:r.subject||'',testTitle:r.testTitle||('टॉपिक क्विज़: '+(r.topic||'')),testId:'',score:r.score??0,total:r.total??0,percent:r.percent??0,mode:'topic-quiz',createdAt:r.createdAt,source:'टॉपिक क्विज़'});});
+  rows.sort((a,b)=>{const ta=a.createdAt?.seconds??0,tb=b.createdAt?.seconds??0;return tb-ta;});
+  adminResultCache=rows;renderAdminResults();refreshTestWiseOptions();
+ }catch(e){box.textContent='रिजल्ट लोड नहीं हुए: '+e.message;setStatus('adminResultSummary','रिजल्ट पढ़ने में त्रुटि: '+e.message,'error');}
+}
+$('loadMyTopicHistory').onclick=loadMyTopicHistory;
+async function loadMyTopicHistory(){
+ const box=$('myTopicHistoryList');
+ if(!studentProfile||!auth.currentUser){setStatus('myTopicHistoryStatus','पहले विद्यार्थी ID से लॉगिन करें।','error');box.innerHTML='';return;}
+ setStatus('myTopicHistoryStatus','आपकी क्विज़ हिस्ट्री लोड हो रही है…');box.innerHTML='';
+ try{
+  const snap=await getDocs(query(collection(db,'topicQuizAttempts'),where('studentUid','==',auth.currentUser.uid),orderBy('createdAt','desc'),limit(300)));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!r.hideFromRanking).sort((a,b)=>dateMillis(b.createdAt)-dateMillis(a.createdAt));
+  if(!rows.length){setStatus('myTopicHistoryStatus','अभी कोई Topic Quiz रिकॉर्ड नहीं मिला। क्विज़ पूरा करने के बाद यहाँ दिखाई देगा।');return;}
+  const avg=Math.round(rows.reduce((n,r)=>n+Number(r.percent||0),0)/rows.length);
+  setStatus('myTopicHistoryStatus',`कुल क्विज़: ${rows.length} · औसत प्रदर्शन: ${avg}%`,'success');
+  box.innerHTML=rows.map((r,i)=>`<div class="history-topic"><div class="result-head"><div><b>${esc(r.topic||r.testTitle||'टॉपिक क्विज़')}</b><div class="result-sub">${esc(r.subject||'—')} · कक्षा ${esc(r.class||'—')}</div></div><span class="result-badge">${esc(resultDate(r.createdAt))}</span></div><div class="result-grid"><div class="result-item"><div class="result-label">प्राप्त अंक</div><div class="result-score">${esc(r.score??0)}/${esc(r.total??10)}</div></div><div class="result-item"><div class="result-label">प्रतिशत</div><div class="result-percent">${esc(r.percent??0)}%</div></div></div></div>`).join('');
+ }catch(e){setStatus('myTopicHistoryStatus','हिस्ट्री लोड नहीं हुई: '+e.message+' · Firebase Rules में विद्यार्थी को केवल अपना रिकॉर्ड पढ़ने की अनुमति जाँचें।','error');}
+}
+$('loadStudentHistory').onclick=renderStudentHistory;
+function renderStudentHistory(){
+ const summary=$('studentHistorySummary'),stats=$('studentSubjectStats'),history=$('studentHistoryList');
+ if(!isAdmin){setStatus('studentHistorySummary','केवल Admin यह जानकारी देख सकता है।','error');return;}
+ if(!adminResultCache.length){setStatus('studentHistorySummary','पहले ऊपर “रिजल्ट लोड करें” दबाएँ।','error');return;}
+ const term=($('historySearch').value||'').trim().toLowerCase();
+ if(!term){setStatus('studentHistorySummary','कृपया विद्यार्थी ID या नाम लिखें।','error');stats.innerHTML='';history.innerHTML='';return;}
+ const matches=adminResultCache.filter(r=>String(r.studentId||'').toLowerCase()===term||String(r.studentName||'').toLowerCase()===term||String(r.studentId||'').toLowerCase().includes(term)||String(r.studentName||'').toLowerCase().includes(term));
+ if(!matches.length){setStatus('studentHistorySummary','इस ID/नाम से कोई रिकॉर्ड नहीं मिला।','error');stats.innerHTML='';history.innerHTML='';return;}
+ const identities=[...new Set(matches.map(r=>(r.studentId||'')+'|'+(r.studentName||'')))];
+ if(identities.length>1){setStatus('studentHistorySummary',`इस खोज से ${identities.length} विद्यार्थी मिले। कृपया पूरा विद्यार्थी ID लिखें।`,'error');stats.innerHTML='';history.innerHTML=identities.map(x=>{const [id,name]=x.split('|');return `<div class="result-item" style="margin:7px 0"><b>${esc(name||'नाम उपलब्ध नहीं')}</b><br>विद्यार्थी ID: ${esc(id||'—')}</div>`}).join('');return;}
+ const rows=matches.slice().sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ const first=rows[0],avg=Math.round(rows.reduce((n,r)=>n+Number(r.percent||0),0)/rows.length);
+ setStatus('studentHistorySummary',`विद्यार्थी: ${first.studentName||'—'} · ID: ${first.studentId||'—'} · कक्षा: ${first.class||'—'} · कुल प्रयास/रिकॉर्ड: ${rows.length} · सभी विषयों का औसत: ${avg}%`,'success');
+ const groups={};rows.forEach(r=>{const k=r.subject||'अन्य';if(!groups[k])groups[k]={count:0,sum:0,best:0,score:0,total:0};const g=groups[k];g.count++;g.sum+=Number(r.percent||0);g.best=Math.max(g.best,Number(r.percent||0));g.score+=Number(r.score||0);g.total+=Number(r.total||0);});
+ stats.innerHTML=`<h3>विषयवार प्रदर्शन</h3>${Object.entries(groups).map(([name,g])=>`<article class="result-card"><div class="result-head"><div class="result-name">${esc(name)}</div><span class="result-badge">${g.count} रिकॉर्ड</span></div><div class="result-grid"><div class="result-item"><div class="result-label">औसत प्रतिशत</div><div class="result-percent">${Math.round(g.sum/g.count)}%</div></div><div class="result-item"><div class="result-label">सर्वश्रेष्ठ प्रतिशत</div><div class="result-score">${g.best}%</div></div><div class="result-item"><div class="result-label">कुल प्राप्त अंक</div><div class="result-value">${g.score}/${g.total}</div></div></div></article>`).join('')}`;
+ history.innerHTML=`<h3>टेस्ट का पूरा इतिहास</h3>${rows.map(r=>`<article class="result-card"><div class="result-head"><div class="result-name">${esc(r.testTitle||'टेस्ट')}</div><span class="result-badge">${esc(r.source||'रिकॉर्ड')}</span></div><div class="result-grid"><div class="result-item"><div class="result-label">विषय</div><div class="result-value">${esc(r.subject||'—')}</div></div><div class="result-item"><div class="result-label">प्राप्त अंक</div><div class="result-score">${esc(r.score)}/${esc(r.total)}</div></div><div class="result-item"><div class="result-label">प्रतिशत</div><div class="result-percent">${esc(r.percent)}%</div></div><div class="result-item"><div class="result-label">प्रयास</div><div class="result-value">${r.mode==='exam'?'परीक्षा':r.mode==='practice'?'अभ्यास':'पुराना रिकॉर्ड'}</div></div><div class="result-item"><div class="result-label">तारीख</div><div class="result-value">${esc(resultDate(r.createdAt))}</div></div></div></article>`).join('')}`;
+}
+function renderAdminResults(){const box=$('adminResultList');if(!box)return;const term=($('resultSearch').value||'').trim().toLowerCase(),cls=$('resultClass').value,sub=$('resultSubject').value;const rows=adminResultCache.filter(r=>(!term||[r.studentId,r.studentName].join(' ').toLowerCase().includes(term))&&(!cls||String(r.class)===cls)&&(!sub||r.subject===sub));setStatus('adminResultSummary',`कुल रिकॉर्ड: ${adminResultCache.length} · फ़िल्टर के बाद: ${rows.length}`,'success');if(!rows.length){box.textContent='कोई रिजल्ट रिकॉर्ड नहीं मिला।';return;}box.innerHTML=rows.map(r=>`<article class="result-card"><div class="result-head"><div><div class="result-name">${esc(r.studentName||'नाम उपलब्ध नहीं')}</div><div class="result-sub">विद्यार्थी ID: ${esc(r.studentId||'—')} · कक्षा ${esc(r.class||'—')}</div></div><span class="result-badge">${esc(r.source)}</span></div><div class="result-grid"><div class="result-item"><div class="result-label">विषय</div><div class="result-value">${esc(r.subject||'—')}</div></div><div class="result-item"><div class="result-label">टेस्ट</div><div class="result-value">${esc(r.testTitle||'—')}</div></div><div class="result-item"><div class="result-label">प्राप्त अंक</div><div class="result-score">${esc(r.score)}/${esc(r.total)}</div></div><div class="result-item"><div class="result-label">प्रतिशत</div><div class="result-percent">${esc(r.percent)}%</div></div><div class="result-item"><div class="result-label">प्रयास का प्रकार</div><div class="result-value">${r.mode==='exam'?'परीक्षा':r.mode==='practice'?'अभ्यास':'पुराना रिकॉर्ड'}</div></div><div class="result-item"><div class="result-label">तारीख</div><div class="result-value">${esc(resultDate(r.createdAt))}</div></div></div><div class="row" style="margin-top:12px"><button class="light" data-hide-result="${r.collection}:${r.id}">${r.mode==='topic-quiz'?(r.hideFromRanking?'विद्यार्थी हिस्ट्री में दिखाएँ':'विद्यार्थी हिस्ट्री से छिपाएँ'):(r.hideFromRanking?'रैंकिंग में नाम दिखाएँ':'रैंकिंग से नाम छिपाएँ')}</button><button class="danger" data-delete-result="${r.collection}:${r.id}">रिजल्ट हटाएँ</button></div></article>`).join('');box.querySelectorAll('[data-hide-result]').forEach(b=>b.onclick=async()=>{const [col,id]=b.dataset.hideResult.split(':');const row=adminResultCache.find(x=>x.collection===col&&x.id===id);try{await updateDoc(doc(db,col,id),{hideFromRanking:!row.hideFromRanking});await loadAdminResults();}catch(e){alert('रैंकिंग सेटिंग नहीं बदली: '+e.message);}});box.querySelectorAll('[data-delete-result]').forEach(b=>b.onclick=async()=>{if(!confirm('क्या यह रिजल्ट रिकॉर्ड स्थायी रूप से हटाना है? यह कार्रवाई वापस नहीं होगी।'))return;const [col,id]=b.dataset.deleteResult.split(':');try{await deleteDoc(doc(db,col,id));await loadAdminResults();}catch(e){alert('रिजल्ट नहीं हटाया गया: '+e.message);}});}
+
+function findStudentRows(term){term=(term||'').trim().toLowerCase();if(!term)return [];return adminResultCache.filter(r=>String(r.studentId||'').toLowerCase().includes(term)||String(r.studentName||'').toLowerCase().includes(term));}
+function studentIdentityRows(term){const rows=findStudentRows(term);const ids=[...new Set(rows.map(r=>(r.studentId||'')+'|'+(r.studentName||'')))];return ids.length===1?rows:[];}
+function dateMillis(v){if(v&&typeof v.toDate==='function')return v.toDate().getTime();if(v&&v.seconds)return v.seconds*1000;if(typeof v==='string'){const n=Date.parse(v);return Number.isFinite(n)?n:0;}return 0;}
+$('showProgress').onclick=()=>{const box=$('progressReport'),rows=studentIdentityRows($('progressSearch').value);if(!rows.length){box.textContent='विद्यार्थी नहीं मिला या नाम से एक से अधिक विद्यार्थी मिले। कृपया पूरी ID लिखें।';return;}const ordered=rows.slice().sort((a,b)=>dateMillis(a.createdAt)-dateMillis(b.createdAt));const first=ordered[0],last=ordered[ordered.length-1],delta=Number(last.percent||0)-Number(first.percent||0);box.innerHTML=`<article class="result-card"><h3>${esc(first.studentName||'—')} · ${esc(first.studentId||'ID उपलब्ध नहीं')}</h3><div class="result-grid"><div class="result-item">कुल रिकॉर्ड<strong class="result-score">${ordered.length}</strong></div><div class="result-item">पहला प्रतिशत<strong class="result-score">${Number(first.percent||0)}%</strong></div><div class="result-item">नवीनतम प्रतिशत<strong class="result-percent">${Number(last.percent||0)}%</strong></div><div class="result-item">कुल बदलाव<strong class="result-score">${delta>0?'+':''}${delta}% ${delta>0?'सुधार':delta<0?'गिरावट':'कोई बदलाव'}</strong></div></div>${ordered.map((r,i)=>`<p>${i+1}. ${esc(r.testTitle)} · ${esc(r.subject)} · ${esc(r.score)}/${esc(r.total)} · ${esc(r.percent)}% · ${esc(resultDate(r.createdAt))}</p>`).join('')}</article>`;};
+$('showToppers').onclick=()=>{const box=$('topperReport'),cls=$('topClass').value,sub=$('topSubject').value;if(!adminResultCache.length){box.textContent='पहले रिजल्ट लोड करें।';return;}const filtered=adminResultCache.filter(r=>(!cls||String(r.class)===cls)&&(!sub||r.subject===sub));const best=new Map();filtered.forEach(r=>{const key=(r.studentUid||r.studentId||String(r.studentName||'').trim().toLowerCase())+'|'+r.class+'|'+r.subject;const old=best.get(key);if(!old||Number(r.percent)>Number(old.percent)||(Number(r.percent)===Number(old.percent)&&Number(r.score)>Number(old.score)))best.set(key,r);});const rows=[...best.values()].sort((a,b)=>Number(b.percent)-Number(a.percent)||Number(b.score)-Number(a.score)).slice(0,10);box.innerHTML=rows.length?rows.map((r,i)=>`<article class="result-card"><b>${i+1}. ${esc(r.studentName||'—')}</b><div class="result-sub">ID: ${esc(r.studentId||'—')} · कक्षा ${esc(r.class||'—')} · ${esc(r.subject||'—')}</div><strong>${esc(r.score)}/${esc(r.total)} · ${esc(r.percent)}%</strong></article>`).join(''):'कोई रिकॉर्ड नहीं मिला।';};
+function refreshTestWiseOptions(){const sel=$('testWiseSelect');if(!sel)return;const groups=new Map();adminResultCache.forEach(r=>{const key=r.testId||[r.testTitle,r.class,r.subject].join('|');if(!groups.has(key))groups.set(key,{key,title:r.testTitle||'टेस्ट',cls:r.class||'—',subject:r.subject||'—'});});sel.innerHTML='<option value="">टेस्ट चुनें</option>'+[...groups.values()].map(g=>`<option value="${esc(g.key)}">${esc(g.title)} · कक्षा ${esc(g.cls)} · ${esc(g.subject)}</option>`).join('');}
+$('showTestWise').onclick=()=>{const key=$('testWiseSelect').value,box=$('testWiseReport');if(!key){box.textContent='कृपया टेस्ट चुनें।';return;}const rows=adminResultCache.filter(r=>(r.testId||[r.testTitle,r.class,r.subject].join('|'))===key).sort((a,b)=>Number(b.percent)-Number(a.percent)||Number(b.score)-Number(a.score));box.innerHTML=rows.length?`<div class="result-sub">कुल विद्यार्थी रिकॉर्ड: ${rows.length}</div>${rows.map((r,i)=>`<article class="result-card"><b>रैंक ${i+1} · ${esc(r.studentName||'—')}</b><div class="result-sub">ID: ${esc(r.studentId||'—')} · कक्षा ${esc(r.class||'—')}</div><strong>${esc(r.score)}/${esc(r.total)} · ${esc(r.percent)}%</strong></article>`).join('')}`:'इस टेस्ट के रिकॉर्ड नहीं मिले।';};
+function printStudentReport(rows,title){const first=rows[0],html=`<!doctype html><html lang="hi"><meta charset="utf-8"><title>विद्यार्थी रिपोर्ट</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#172235}h1{color:#17365d}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:8px;text-align:left}@media print{button{display:none}}</style><h1>मैथिली शिक्षा केंद्र</h1><h2>विद्यार्थी प्रोग्रेस रिपोर्ट</h2><p>नाम: ${esc(first.studentName||'—')} | ID: ${esc(first.studentId||'—')} | कक्षा: ${esc(first.class||'—')}</p><table><tr><th>टेस्ट</th><th>विषय</th><th>अंक</th><th>प्रतिशत</th><th>तारीख</th></tr>${rows.map(r=>`<tr><td>${esc(r.testTitle)}</td><td>${esc(r.subject)}</td><td>${esc(r.score)}/${esc(r.total)}</td><td>${esc(r.percent)}%</td><td>${esc(resultDate(r.createdAt))}</td></tr>`).join('')}</table><p>सीखते रहें | बढ़ते रहें | सफल बनें</p><script>window.onload=()=>window.print()<\/script></html>`;const w=window.open('','_blank');if(!w)throw Error('पॉप-अप ब्लॉक है। ब्राउज़र में इस साइट के लिए पॉप-अप अनुमति दें।');w.document.open();w.document.write(html);w.document.close();}
+$('makeStudentPdf').onclick=()=>{try{const rows=studentIdentityRows($('pdfStudentSearch').value).sort((a,b)=>dateMillis(a.createdAt)-dateMillis(b.createdAt));if(!rows.length){$('pdfReportStatus').textContent='विद्यार्थी नहीं मिला या नाम से एक से अधिक विद्यार्थी मिले। पूरी ID लिखें।';return;}printStudentReport(rows);$('pdfReportStatus').textContent='प्रिंट विंडो में “Save as PDF” चुनें।';}catch(e){$('pdfReportStatus').textContent=e.message;}};
+function backupValue(v){if(v&&typeof v.toDate==='function')return v.toDate().toISOString();if(v&&typeof v==='object'&&v.seconds!==undefined)return new Date(v.seconds*1000).toISOString();if(Array.isArray(v))return v.map(backupValue);if(v&&typeof v==='object'){const o={};Object.keys(v).forEach(k=>o[k]=backupValue(v[k]));return o;}return v;}
+$('downloadBackup').onclick=async()=>{const box=$('backupStatus');if(!isAdmin){box.textContent='केवल Admin बैकअप डाउनलोड कर सकता है।';return;}box.textContent='बैकअप तैयार हो रहा है…';try{const names=['students','questions','tests','attempts','results','topicQuizAttempts'],data={app:'Maithili Shiksha Kendra Daily Test',version:'V11.3',createdAt:new Date().toISOString(),collections:{}};for(const name of names){const snap=await getDocs(query(collection(db,name),limit(5000)));data.collections[name]=snap.docs.map(d=>({id:d.id,data:backupValue(d.data())}));}const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MSK_Daily_Test_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);box.textContent='बैकअप डाउनलोड शुरू हो गया। रिकॉर्ड export हुए हैं; यह Restore नहीं करता।';}catch(e){box.textContent='बैकअप नहीं बन पाया: '+e.message;}};
+let restorePayload=null;
+$('previewRestore').onclick=async()=>{const box=$('restoreStatus'),file=$('restoreFile').files?.[0];restorePayload=null;$('runRestore').disabled=true;if(!isAdmin){box.textContent='केवल Admin Restore कर सकता है।';return;}if(!file){box.textContent='पहले JSON बैकअप फाइल चुनें।';return;}if(file.size>20*1024*1024){box.textContent='फाइल 20 MB से बड़ी है। कृपया सही बैकअप चुनें।';return;}try{const data=JSON.parse(await file.text());const allowed=['students','questions','tests','attempts','results','topicQuizAttempts'];if(data.app!=='Maithili Shiksha Kendra Daily Test'||!data.collections||typeof data.collections!=='object')throw Error('यह मैथिली शिक्षा केंद्र ऐप का मान्य बैकअप नहीं है।');const counts={};for(const name of allowed){const rows=data.collections[name]??[];if(!Array.isArray(rows))throw Error(name+' सूची सही प्रारूप में नहीं है।');if(rows.some(x=>!x||typeof x.id!=='string'||!x.id||!x.data||typeof x.data!=='object'||Array.isArray(x.data)))throw Error(name+' में कोई रिकॉर्ड सही प्रारूप में नहीं है।');counts[name]=rows.length;}restorePayload=data;$('runRestore').disabled=false;box.textContent='बैकअप सही है। '+allowed.map(n=>n+': '+counts[n]).join(' · ')+'. Restore केवल नई IDs जोड़ेगा; मौजूदा रिकॉर्ड सुरक्षित रहेंगे।';}catch(e){box.textContent='बैकअप जाँच विफल: '+e.message;}};
+function restoreConvert(value,key=''){if(Array.isArray(value))return value.map(v=>restoreConvert(v,''));if(value&&typeof value==='object'){const out={};for(const [k,v] of Object.entries(value))out[k]=restoreConvert(v,k);return out;}if(typeof value==='string'&&['createdAt','updatedAt','lastAttemptAt'].includes(key)&&/^\d{4}-\d\d-\d\dT/.test(value)){const d=new Date(value);if(!Number.isNaN(d.getTime()))return Timestamp.fromDate(d);}return value;}
+$('runRestore').onclick=async()=>{const box=$('restoreStatus');if(!isAdmin||!restorePayload)return;const names=['students','questions','tests','attempts','results','topicQuizAttempts'];const total=names.reduce((n,k)=>n+(restorePayload.collections[k]||[]).length,0);if(!total){box.textContent='बैकअप में Restore करने योग्य रिकॉर्ड नहीं हैं।';return;}if(!confirm('Restore शुरू करें? केवल नई document IDs जोड़ी जाएँगी। पहले से मौजूद डेटा बदला नहीं जाएगा।'))return;$('runRestore').disabled=true;$('previewRestore').disabled=true;let added=0,skipped=0;try{for(const name of names){const rows=restorePayload.collections[name]||[];for(let i=0;i<rows.length;i+=400){const chunk=rows.slice(i,i+400);const refs=chunk.map(x=>doc(db,name,x.id));const snaps=await Promise.all(refs.map(ref=>getDoc(ref)));const batch=writeBatch(db);let writes=0;for(let j=0;j<chunk.length;j++){if(snaps[j].exists()){skipped++;continue;}batch.set(refs[j],restoreConvert(chunk[j].data));writes++;}if(writes){await batch.commit();added+=writes;}box.textContent=`Restore जारी है… जोड़े गए: ${added} · पहले से मौजूद/छोड़े गए: ${skipped}`;}}box.textContent=`Restore पूरा हुआ। नए रिकॉर्ड जोड़े: ${added} · पहले से मौजूद रिकॉर्ड छोड़े: ${skipped}। मौजूदा डेटा overwrite नहीं हुआ।`;restorePayload=null;$('restoreFile').value='';}catch(e){box.textContent=`Restore बीच में रुक गया। अब तक जोड़े गए: ${added} · छोड़े गए: ${skipped}। त्रुटि: ${e.message}. दोबारा Restore करने पर पहले से मौजूद IDs अपने-आप छोड़ दी जाएँगी।`;}finally{$('previewRestore').disabled=false;$('runRestore').disabled=true;}};
+
+const originalLoadAdminResults=loadAdminResults;
+
+// Smart Topic Quiz — free, Firebase question-bank based; no paid AI API or App Check dependency
+let aiQuestions=[],aiAnswers=[],aiSubmitted=false,aiPendingRecord=null;
+$('aiGenerate').onclick=async()=>{const topic=$('aiTopic').value.trim();if(!studentProfile||!auth.currentUser){setStatus('aiStatus','पहले विद्यार्थी ID से लॉगिन करें।','error');return;}if(!topic){setStatus('aiStatus','पहले टॉपिक या अध्याय का नाम लिखें या बोलें।','error');return;}const btn=$('aiGenerate');btn.disabled=true;setStatus('aiStatus','प्रश्न बैंक में इस टॉपिक के प्रश्न खोजे जा रहे हैं…');$('aiQuiz').classList.add('hidden');try{const snap=await getDocs(query(collection(db,'questions'),where('class','==',$('aiClass').value),where('subject','==',$('aiSubject').value),where('active','==',true),limit(500)));const key=topic.toLocaleLowerCase('hi-IN');const all=snap.docs.map(d=>d.data()).filter(q=>q&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct))&&Number(q.correct)>=0&&Number(q.correct)<4);const matched=all.filter(q=>[q.text,q.chapter,q.topic,q.explanation].some(v=>String(v||'').toLocaleLowerCase('hi-IN').includes(key)));if(matched.length<10){setStatus('aiStatus',`इस टॉपिक से प्रश्न बैंक में केवल ${matched.length} प्रश्न मिले। कम-से-कम 10 सक्रिय प्रश्न जोड़ें या टॉपिक का नाम छोटा/सटीक लिखें। कोई बाहरी AI या भुगतान सेवा इस्तेमाल नहीं हुई।`,'error');return;}const pool=[...matched];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}aiQuestions=pool.slice(0,10).map(q=>({text:String(q.text),options:q.options.map(String),correct:Number(q.correct),explanation:String(q.explanation||'')}));aiAnswers=Array(aiQuestions.length).fill(null);aiSubmitted=false;aiPendingRecord=null;renderAIQuiz();setStatus('aiStatus','टॉपिक से 10 प्रश्न तैयार हैं। यह निःशुल्क प्रश्न-बैंक आधारित अभ्यास है।','success');}catch(e){console.error(e);setStatus('aiStatus','प्रश्न नहीं मिल पाए: '+(e.message||'डेटा पढ़ने में समस्या हुई।')+' Firebase प्रश्न-बैंक अनुमति जाँचें।','error');}finally{btn.disabled=false;}};
+function renderAIQuiz(){
+ const box=$('aiQuiz');box.classList.remove('hidden');
+ box.innerHTML=aiQuestions.map((q,i)=>`<div class="qitem"><b>${i+1}. ${esc(q.text)}</b>${q.options.map((o,j)=>`<label class="option"><input type="radio" name="aiq${i}" value="${j}" ${aiAnswers[i]===j?'checked':''} ${aiSubmitted?'disabled':''}><span>${'ABCD'[j]}. ${esc(o)}</span></label>`).join('')}<div class="status" id="aiExplain${i}"></div></div>`).join('')+`<button class="primary" id="aiCheck" ${aiSubmitted?'disabled':''}>उत्तर जाँचें और रिजल्ट सेव करें</button> <button class="light" id="aiAgain">नया क्विज़</button><div id="aiScore" class="status"></div>`;
+ aiQuestions.forEach((q,i)=>box.querySelectorAll(`[name="aiq${i}"]`).forEach(r=>r.onchange=()=>{if(!aiSubmitted)aiAnswers[i]=Number(r.value);}));
+ $('aiCheck').onclick=async()=>{
+  if(aiSubmitted)return;
+  if(aiAnswers.some(a=>a===null)){ $('aiScore').textContent='कृपया सभी 10 प्रश्नों के उत्तर चुनें।';return; }
+  if(!studentProfile||!auth.currentUser){setStatus('aiStatus','लॉगिन समाप्त हो गया है। दोबारा लॉगिन करें।','error');return;}
+  aiSubmitted=true;
+  const score=aiQuestions.reduce((n,q,i)=>n+(aiAnswers[i]===q.correct?1:0),0),percent=Math.round(score/aiQuestions.length*100);
+  aiQuestions.forEach((q,i)=>{const ok=aiAnswers[i]===q.correct;$('aiExplain'+i).textContent=`${ok?'सही':'सही उत्तर: '+ 'ABCD'[q.correct]+'. '+q.options[q.correct]}${q.explanation?' — '+q.explanation:''}`;$('aiExplain'+i).className='status '+(ok?'success':'error');});
+  box.querySelectorAll('input[type="radio"]').forEach(r=>r.disabled=true);
+  $('aiCheck').disabled=true;
+  aiPendingRecord={studentUid:auth.currentUser.uid,studentId:studentProfile.id,studentName:studentProfile.name,class:String($('aiClass').value),subject:$('aiSubject').value,topic:$('aiTopic').value.trim(),testTitle:'टॉपिक क्विज़: '+$('aiTopic').value.trim(),score,total:aiQuestions.length,percent,answers:aiAnswers.map((a,i)=>({selected:a,correct:aiQuestions[i].correct,isCorrect:a===aiQuestions[i].correct})),questions:aiQuestions.map(q=>({text:q.text,options:q.options,correct:q.correct,explanation:q.explanation})),createdAt:serverTimestamp()};
+  $('aiScore').textContent=`आपका अभ्यास स्कोर: ${score}/${aiQuestions.length} (${percent}%) · रिजल्ट सेव हो रहा है…`;
+  await saveTopicQuizResult();
+ };
+ async function saveTopicQuizResult(){
+  const score=aiPendingRecord.score,percent=aiPendingRecord.percent;
+  try{await addDoc(collection(db,'topicQuizAttempts'),aiPendingRecord);$('aiScore').textContent=`आपका अभ्यास स्कोर: ${score}/${aiQuestions.length} (${percent}%) · रिजल्ट सफलतापूर्वक सेव हो गया।`;setStatus('aiStatus','टॉपिक क्विज़ का रिजल्ट Firebase में सेव हो गया है।','success');}
+  catch(e){console.error(e);$('aiScore').textContent=`आपका अभ्यास स्कोर: ${score}/${aiQuestions.length} (${percent}%) · रिजल्ट सेव नहीं हुआ।`;setStatus('aiStatus','रिजल्ट सेव नहीं हो पाया: '+e.message+' यदि permission-denied आए तो Firebase Firestore Rules अपडेट करने होंगे।','error');if(!$('aiRetrySave')){const b=document.createElement('button');b.id='aiRetrySave';b.className='primary';b.textContent='इसी रिजल्ट को फिर से सेव करें';b.onclick=saveTopicQuizResult;$('aiScore').after(b);}}
+ }
+ $('aiAgain').onclick=()=>{$('aiQuiz').classList.add('hidden');$('aiTopic').focus();};
+}
+$('aiSpeak').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setStatus('aiStatus','इस ब्राउज़र में आवाज़ से लिखने की सुविधा उपलब्ध नहीं है। टॉपिक टाइप कर दें।','error');return;}const rec=new SR();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=1;setStatus('aiStatus','सुन रहा है… अपना टॉपिक बोलें।');rec.onresult=e=>{$('aiTopic').value=e.results[0][0].transcript;setStatus('aiStatus','टॉपिक लिख दिया गया है। अब क्विज़ शुरू करें दबाएँ।','success');};rec.onerror=e=>setStatus('aiStatus','आवाज़ नहीं पहचानी गई ('+e.error+')। टॉपिक टाइप कर सकते हैं।','error');rec.start();};
+
+</script></body></html>
